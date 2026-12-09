@@ -2,10 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
 import { useWishlist } from '../../context/WishlistContext';
-import { useCurrency, CURRENCIES } from '../../context/CurrencyContext';
 import { useTheme } from '../../context/ThemeContext';
-import type { CurrencyCode } from '../../types';
-import { ShoppingBag, Heart, Menu, X, Globe, Sun, Moon, Phone } from 'lucide-react';
+import { ShoppingBag, Heart, Menu, X, Sun, Moon, Phone } from 'lucide-react';
 import { BrandLogo } from '../brand/BrandLogo';
 
 interface NavbarProps {
@@ -16,12 +14,10 @@ export const Navbar: React.FC<NavbarProps> = () => {
   const location = useLocation();
   const { totalCount, openCart } = useCart();
   const { wishlistCount, openWishlist } = useWishlist();
-  const { currentCurrency, setCurrency } = useCurrency();
   const { toggleTheme, isDark } = useTheme();
 
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [currencyDropdownOpen, setCurrencyDropdownOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -89,50 +85,6 @@ export const Navbar: React.FC<NavbarProps> = () => {
 
           {/* 3. Right: Streamlined Utility Controls */}
           <div className="flex items-center gap-2">
-            {/* Currency Switcher */}
-            <div className="relative">
-              <button
-                onClick={() => setCurrencyDropdownOpen(!currencyDropdownOpen)}
-                className={`px-2.5 py-1.5 rounded-xl border text-xs font-mono flex items-center gap-1.5 transition-colors ${
-                  isDark
-                    ? 'bg-white/5 hover:bg-white/10 border-white/10 text-zinc-300 hover:text-white'
-                    : 'bg-zinc-100 hover:bg-zinc-200 border-zinc-200 text-zinc-800'
-                }`}
-                title="Select Currency"
-              >
-                <Globe className={`w-3.5 h-3.5 ${isDark ? 'text-[#d4af37]' : 'text-red-600'}`} />
-                <span>{currentCurrency === 'INR' ? '₹ INR' : currentCurrency}</span>
-              </button>
-
-              {currencyDropdownOpen && (
-                <div className={`absolute top-full right-0 mt-2 w-32 rounded-xl border shadow-2xl py-1 z-50 animate-in fade-in zoom-in-95 ${
-                  isDark ? 'bg-[#121217] border-white/10' : 'bg-white border-zinc-200 shadow-xl'
-                }`}>
-                  {(Object.keys(CURRENCIES) as CurrencyCode[]).map((code) => (
-                    <button
-                      key={code}
-                      onClick={() => {
-                        setCurrency(code);
-                        setCurrencyDropdownOpen(false);
-                      }}
-                      className={`w-full px-3 py-1.5 text-left text-xs font-mono flex items-center justify-between transition-colors ${
-                        currentCurrency === code
-                          ? isDark
-                            ? 'text-[#d4af37] font-bold bg-white/5'
-                            : 'text-red-600 font-bold bg-red-50'
-                          : isDark
-                          ? 'text-zinc-300 hover:bg-white/10'
-                          : 'text-zinc-700 hover:bg-zinc-100'
-                      }`}
-                    >
-                      <span>{code === 'INR' ? '₹ INR' : code}</span>
-                      <span className="text-zinc-400">{CURRENCIES[code].symbol}</span>
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-
             {/* Wishlist Trigger */}
             <button
               onClick={openWishlist}
@@ -297,26 +249,6 @@ export const Navbar: React.FC<NavbarProps> = () => {
               </a>
               <div className="text-[11px] text-zinc-400 font-mono">
                 📍 387 Kolsa Lane, MG Road, Camp, Pune - 411001
-              </div>
-            </div>
-
-            {/* Currency selector inside mobile menu */}
-            <div className="pt-2.5 border-t border-white/10 dark:border-white/10 flex items-center justify-between text-xs">
-              <span className="text-zinc-400">Currency:</span>
-              <div className="flex items-center gap-1.5">
-                {(['INR', 'USD', 'EUR', 'GBP'] as CurrencyCode[]).map((c) => (
-                  <button
-                    key={c}
-                    onClick={() => setCurrency(c)}
-                    className={`px-2 py-1 rounded text-xs font-mono ${
-                      currentCurrency === c
-                        ? isDark ? 'bg-[#d4af37] text-black font-bold' : 'bg-red-600 text-white font-bold'
-                        : isDark ? 'bg-white/5 text-zinc-400' : 'bg-zinc-100 text-zinc-700'
-                    }`}
-                  >
-                    {c}
-                  </button>
-                ))}
               </div>
             </div>
           </div>

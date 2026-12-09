@@ -1,4 +1,4 @@
-import React, { useState, useEffect, lazy, Suspense } from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 import { CurrencyProvider } from './context/CurrencyContext';
@@ -7,7 +7,6 @@ import { WishlistProvider } from './context/WishlistContext';
 
 import type { Product } from './types';
 import { PRODUCTS } from './data/products';
-import { ShoeKicksApi } from './services/api';
 
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
@@ -15,7 +14,7 @@ import { ScrollToTop } from './components/layout/ScrollToTop';
 
 import { HomePage } from './pages/HomePage';
 
-// Route-level code splitting for secondary pages to optimize initial bundle size & load performance
+// Route-level & modal-level code splitting to keep initial JS lightweight
 const CollectionPage = lazy(() => import('./pages/CollectionPage').then(m => ({ default: m.CollectionPage })));
 const ProductDetailPage = lazy(() => import('./pages/ProductDetailPage').then(m => ({ default: m.ProductDetailPage })));
 const BoutiquePage = lazy(() => import('./pages/BoutiquePage').then(m => ({ default: m.BoutiquePage })));
@@ -23,10 +22,10 @@ const CraftsmanshipPage = lazy(() => import('./pages/CraftsmanshipPage').then(m 
 const StoryPage = lazy(() => import('./pages/StoryPage').then(m => ({ default: m.StoryPage })));
 const ContactPage = lazy(() => import('./pages/ContactPage').then(m => ({ default: m.ContactPage })));
 
-import { QuickViewModal } from './components/showcase/QuickViewModal';
-import { CartDrawer } from './components/cart/CartDrawer';
-import { WishlistDrawer } from './components/wishlist/WishlistDrawer';
-import { SearchModal } from './components/search/SearchModal';
+const QuickViewModal = lazy(() => import('./components/showcase/QuickViewModal').then(m => ({ default: m.QuickViewModal })));
+const CartDrawer = lazy(() => import('./components/cart/CartDrawer').then(m => ({ default: m.CartDrawer })));
+const WishlistDrawer = lazy(() => import('./components/wishlist/WishlistDrawer').then(m => ({ default: m.WishlistDrawer })));
+const SearchModal = lazy(() => import('./components/search/SearchModal').then(m => ({ default: m.SearchModal })));
 
 const PageLoadingFallback: React.FC = () => (
   <div className="min-h-[60vh] flex flex-col items-center justify-center p-8 animate-in fade-in duration-300">
@@ -38,18 +37,9 @@ const PageLoadingFallback: React.FC = () => (
 );
 
 const ShoeStoreContent: React.FC = () => {
-  const [products, setProducts] = useState<Product[]>(PRODUCTS);
+  const [products] = useState<Product[]>(PRODUCTS);
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
-
-  // Load products (service layer for future CMS/backend integration)
-  useEffect(() => {
-    async function loadData() {
-      const data = await ShoeKicksApi.getProducts();
-      setProducts(data);
-    }
-    loadData();
-  }, []);
 
   return (
     <BrowserRouter>
@@ -104,23 +94,29 @@ const ShoeStoreContent: React.FC = () => {
         {/* 3. Global Luxury Footer */}
         <Footer />
 
-        {/* Global Drawers & Modals */}
-        <QuickViewModal
-          product={quickViewProduct}
-          onClose={() => setQuickViewProduct(null)}
-        />
+        {/* Lazy Global Drawers & Modals */}
+        <Suspense fallback={null}>
+          {quickViewProduct && (
+            <QuickViewModal
+              product={quickViewProduct}
+              onClose={() => setQuickViewProduct(null)}
+            />
+          )}
 
-        <CartDrawer />
+          <CartDrawer />
 
-        <WishlistDrawer
-          onOpenQuickView={(p) => setQuickViewProduct(p)}
-        />
+          <WishlistDrawer
+            onOpenQuickView={(p) => setQuickViewProduct(p)}
+          />
 
-        <SearchModal
-          isOpen={isSearchOpen}
-          onClose={() => setIsSearchOpen(false)}
-          onSelectProduct={(p) => setQuickViewProduct(p)}
-        />
+          {isSearchOpen && (
+            <SearchModal
+              isOpen={isSearchOpen}
+              onClose={() => setIsSearchOpen(false)}
+              onSelectProduct={(p) => setQuickViewProduct(p)}
+            />
+          )}
+        </Suspense>
       </div>
     </BrowserRouter>
   );

@@ -83,12 +83,12 @@ export interface WishlistItem {
   addedAt: string;
 }
 
-export type CurrencyCode = 'USD' | 'EUR' | 'GBP' | 'INR' | 'JPY';
+export type CurrencyCode = 'INR';
 
 export interface CurrencyConfig {
   code: CurrencyCode;
   symbol: string;
-  rate: number; // multiplier against USD base
+  rate: number;
   format: (amount: number) => string;
 }
 

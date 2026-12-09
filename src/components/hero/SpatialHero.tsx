@@ -80,15 +80,23 @@ export const SpatialHero: React.FC<SpatialHeroProps> = ({
   const dragRotationRef = useRef(0);
   const [manualRotation, setManualRotation] = useState(0);
 
-  // Scroll Position tracking for dynamic text animation on scroll
+  // Scroll Position tracking for dynamic text animation on scroll (rAF throttled)
   const [scrollY, setScrollY] = useState(0);
 
   useEffect(() => {
+    let rafId: number | null = null;
     const handleScroll = () => {
-      setScrollY(window.scrollY);
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(() => {
+        setScrollY(window.scrollY);
+        rafId = null;
+      });
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   // Curated Silhouette Models for 360° Turntable Mode (Foaming Shoe Cleaner as Flagship #0)
@@ -189,15 +197,14 @@ export const SpatialHero: React.FC<SpatialHeroProps> = ({
   const activeAngle = activeSilhouette.angles[activeAngleIdx];
   const activeProduct = featuredProducts[activeSilhouette.productIdx] || featuredProducts[0] || null;
 
-  // Preload all frames for instant scrubbing
+  // Preload active silhouette angles only when user switches to 360° turntable mode
   useEffect(() => {
-    silhouettes.forEach((s) => {
-      s.angles.forEach((ang) => {
-        const img = new Image();
-        img.src = ang.image;
-      });
+    if (viewMode !== 'scrub') return;
+    activeSilhouette.angles.forEach((ang) => {
+      const img = new Image();
+      img.src = ang.image;
     });
-  }, [silhouettes]);
+  }, [viewMode, activeSilhouette]);
 
   // Video playback time & progress listener
   const handleTimeUpdate = () => {
@@ -540,10 +547,12 @@ export const SpatialHero: React.FC<SpatialHeroProps> = ({
         {viewMode === 'video' ? (
           <div className="relative w-full max-w-4xl h-[48vh] sm:h-[56vh] md:h-[62vh] rounded-3xl overflow-hidden border border-white/10 shadow-2xl backdrop-blur-md group animate-in fade-in zoom-in-95 duration-500 flex items-center justify-center bg-black">
             
-            {/* The 1080p Concept Shoe 3D Animation Video (bOhKc3ltSUc) */}
+            {/* Concept Shoe 3D Animation Video */}
             <video
               ref={videoRef}
               src="/videos/hero-concept-shoe.mp4"
+              poster="/videos/hero-poster.jpg"
+              preload="metadata"
               autoPlay
               loop
               muted={isVideoMuted}
@@ -552,10 +561,11 @@ export const SpatialHero: React.FC<SpatialHeroProps> = ({
               className="w-full h-full object-cover select-none filter contrast-105"
             />
 
-            {/* Synchronized Audio Track for unmuted commercial experience */}
+            {/* Synchronized Audio Track loaded on demand when unmuted */}
             <audio
               ref={audioRef}
               src="/videos/egeon-concept-audio.m4a"
+              preload="none"
               loop
             />
 

@@ -71,10 +71,19 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/images/shoes/aesthetic-oxford-noir.jpg" />
 
-    <!-- Preconnect & DNS-Prefetch for Fast Critical Rendering -->
+    <!-- Preconnect, Hero Poster Preload & Non-Blocking Fonts for Instant LCP/FCP -->
+    <link rel="preload" as="image" href="/videos/hero-poster.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+    </noscript>
 
     <!-- ========================================== -->
     <!-- JSON-LD STRUCTURED DATA SCHEMAS FOR GOOGLE -->
@@ -100,7 +109,7 @@
       "telephone": "+91 73500 51590",
       "email": "concierge@theshoekicks.com",
       "priceRange": "₹₹₹₹",
-      "currenciesAccepted": "INR, USD, EUR, GBP",
+      "currenciesAccepted": "INR",
       "paymentAccepted": "Cash, Credit Card, Debit Card, UPI, Net Banking",
       "address": {
         "@type": "PostalAddress",
