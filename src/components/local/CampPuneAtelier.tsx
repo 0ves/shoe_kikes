@@ -149,7 +149,7 @@ export const CampPuneAtelier: React.FC = () => {
             <div className="lg:col-span-5 p-6 sm:p-8">
               <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-black/60 border border-white/10 group shadow-lg">
                 <img
-                  src="/images/editorial/luxury-storefront.jpg"
+                  src="/images/editorial/luxury-storefront.webp"
                   alt="The Shoe Kicks Storefront at Kolsa Lane, Camp, Pune"
                   className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   loading="lazy"

@@ -39,11 +39,11 @@ export const PRODUCTS: Product[] = [
     sizes: [150],
     widths: ['Standard (D)'],
     images: {
-      hero: '/images/cleaner/cleaner-luxury-gradient.jpg',
-      profile: '/images/cleaner/cleaner-colorblock-pop.jpg',
-      top: '/images/cleaner/cleaner-studio-hero.jpg',
-      sole: '/images/cleaner/cleaner-action-foam.jpg',
-      detail: '/images/cleaner/cleaner-lifestyle-kit.jpg'
+      hero: '/images/cleaner/cleaner-luxury-gradient.webp',
+      profile: '/images/cleaner/cleaner-colorblock-pop.webp',
+      top: '/images/cleaner/cleaner-studio-hero.webp',
+      sole: '/images/cleaner/cleaner-action-foam.webp',
+      detail: '/images/cleaner/cleaner-lifestyle-kit.webp'
     },
     badge: 'BESTSELLER',
     inStock: true,
@@ -86,11 +86,11 @@ export const PRODUCTS: Product[] = [
     sizes: [7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 13],
     widths: ['Standard (D)', 'Wide (EE)'],
     images: {
-      hero: '/images/shoes/aesthetic-oxford-noir.jpg',
-      profile: '/images/shoes/aesthetic-oxford-noir.jpg',
-      top: '/images/shoes/aesthetic-oxford-noir.jpg',
-      sole: '/images/shoes/aesthetic-craft-atelier.jpg',
-      detail: '/images/shoes/aesthetic-oxford-cognac.jpg'
+      hero: '/images/shoes/aesthetic-oxford-noir.webp',
+      profile: '/images/shoes/aesthetic-oxford-noir.webp',
+      top: '/images/shoes/aesthetic-oxford-noir.webp',
+      sole: '/images/shoes/aesthetic-craft-atelier.webp',
+      detail: '/images/shoes/aesthetic-oxford-cognac.webp'
     },
     badge: 'MASTERPIECE',
     inStock: true,
@@ -133,11 +133,11 @@ export const PRODUCTS: Product[] = [
     sizes: [7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 12],
     widths: ['Standard (D)'],
     images: {
-      hero: '/images/shoes/aesthetic-oxford-cognac.jpg',
-      profile: '/images/shoes/aesthetic-oxford-cognac.jpg',
-      top: '/images/shoes/aesthetic-oxford-cognac.jpg',
-      sole: '/images/shoes/aesthetic-craft-atelier.jpg',
-      detail: '/images/shoes/aesthetic-oxford-noir.jpg'
+      hero: '/images/shoes/aesthetic-oxford-cognac.webp',
+      profile: '/images/shoes/aesthetic-oxford-cognac.webp',
+      top: '/images/shoes/aesthetic-oxford-cognac.webp',
+      sole: '/images/shoes/aesthetic-craft-atelier.webp',
+      detail: '/images/shoes/aesthetic-oxford-noir.webp'
     },
     badge: 'BESTSELLER',
     inStock: true,
@@ -180,11 +180,11 @@ export const PRODUCTS: Product[] = [
     sizes: [7, 8, 8.5, 9, 9.5, 10, 10.5, 11, 12, 13],
     widths: ['Standard (D)', 'Wide (EE)'],
     images: {
-      hero: '/images/shoes/aesthetic-chelsea-noir.jpg',
-      profile: '/images/shoes/aesthetic-chelsea-noir.jpg',
-      top: '/images/shoes/aesthetic-chelsea-noir.jpg',
-      sole: '/images/shoes/aesthetic-craft-atelier.jpg',
-      detail: '/images/shoes/aesthetic-chelsea-suede.jpg'
+      hero: '/images/shoes/aesthetic-chelsea-noir.webp',
+      profile: '/images/shoes/aesthetic-chelsea-noir.webp',
+      top: '/images/shoes/aesthetic-chelsea-noir.webp',
+      sole: '/images/shoes/aesthetic-craft-atelier.webp',
+      detail: '/images/shoes/aesthetic-chelsea-suede.webp'
     },
     badge: 'NEW ATELIER',
     inStock: true,
@@ -225,11 +225,11 @@ export const PRODUCTS: Product[] = [
     sizes: [8, 8.5, 9, 9.5, 10, 10.5, 11, 12],
     widths: ['Standard (D)'],
     images: {
-      hero: '/images/shoes/aesthetic-chelsea-suede.jpg',
-      profile: '/images/shoes/aesthetic-chelsea-suede.jpg',
-      top: '/images/shoes/aesthetic-chelsea-suede.jpg',
-      sole: '/images/shoes/aesthetic-craft-atelier.jpg',
-      detail: '/images/shoes/aesthetic-chelsea-noir.jpg'
+      hero: '/images/shoes/aesthetic-chelsea-suede.webp',
+      profile: '/images/shoes/aesthetic-chelsea-suede.webp',
+      top: '/images/shoes/aesthetic-chelsea-suede.webp',
+      sole: '/images/shoes/aesthetic-craft-atelier.webp',
+      detail: '/images/shoes/aesthetic-chelsea-noir.webp'
     },
     inStock: true,
     featured: false
@@ -269,11 +269,11 @@ export const PRODUCTS: Product[] = [
     sizes: [7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12],
     widths: ['Standard (D)', 'Wide (EE)'],
     images: {
-      hero: '/images/shoes/loafer-luxury-gradient.jpg',
-      profile: '/images/shoes/aesthetic-loafer-noir.jpg',
-      top: '/images/shoes/aesthetic-loafer-brown.jpg',
-      sole: '/images/shoes/aesthetic-craft-atelier.jpg',
-      detail: '/images/shoes/aesthetic-loafer-brown.jpg'
+      hero: '/images/shoes/loafer-luxury-gradient.webp',
+      profile: '/images/shoes/aesthetic-loafer-noir.webp',
+      top: '/images/shoes/aesthetic-loafer-brown.webp',
+      sole: '/images/shoes/aesthetic-craft-atelier.webp',
+      detail: '/images/shoes/aesthetic-loafer-brown.webp'
     },
     badge: 'BESTSELLER',
     inStock: true,
@@ -314,11 +314,11 @@ export const PRODUCTS: Product[] = [
     sizes: [8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12],
     widths: ['Standard (D)', 'Wide (EE)'],
     images: {
-      hero: '/images/shoes/aesthetic-monkstrap-cognac.jpg',
-      profile: '/images/shoes/aesthetic-monkstrap-cognac.jpg',
-      top: '/images/shoes/aesthetic-monkstrap-cognac.jpg',
-      sole: '/images/shoes/aesthetic-craft-atelier.jpg',
-      detail: '/images/shoes/aesthetic-craft-atelier.jpg'
+      hero: '/images/shoes/aesthetic-monkstrap-cognac.webp',
+      profile: '/images/shoes/aesthetic-monkstrap-cognac.webp',
+      top: '/images/shoes/aesthetic-monkstrap-cognac.webp',
+      sole: '/images/shoes/aesthetic-craft-atelier.webp',
+      detail: '/images/shoes/aesthetic-craft-atelier.webp'
     },
     inStock: true,
     featured: true
@@ -358,11 +358,11 @@ export const PRODUCTS: Product[] = [
     sizes: [8, 8.5, 9, 9.5, 10, 10.5, 11, 12],
     widths: ['Standard (D)', 'Wide (EE)'],
     images: {
-      hero: '/images/shoes/aesthetic-loafer-brown.jpg',
-      profile: '/images/shoes/aesthetic-loafer-brown.jpg',
-      top: '/images/shoes/aesthetic-loafer-brown.jpg',
-      sole: '/images/shoes/aesthetic-craft-atelier.jpg',
-      detail: '/images/shoes/aesthetic-oxford-noir.jpg'
+      hero: '/images/shoes/aesthetic-loafer-brown.webp',
+      profile: '/images/shoes/aesthetic-loafer-brown.webp',
+      top: '/images/shoes/aesthetic-loafer-brown.webp',
+      sole: '/images/shoes/aesthetic-craft-atelier.webp',
+      detail: '/images/shoes/aesthetic-oxford-noir.webp'
     },
     inStock: true,
     featured: true
@@ -404,11 +404,11 @@ export const PRODUCTS: Product[] = [
     sizes: [7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 13],
     widths: ['Standard (D)'],
     images: {
-      hero: '/images/shoes/sneaker-colorblock-pop.jpg',
-      profile: '/images/shoes/aesthetic-sneaker-white.jpg',
-      top: '/images/shoes/aesthetic-sneaker-noir.jpg',
-      sole: '/images/shoes/aesthetic-craft-atelier.jpg',
-      detail: '/images/shoes/aesthetic-sneaker-noir.jpg'
+      hero: '/images/shoes/sneaker-colorblock-pop.webp',
+      profile: '/images/shoes/aesthetic-sneaker-white.webp',
+      top: '/images/shoes/aesthetic-sneaker-noir.webp',
+      sole: '/images/shoes/aesthetic-craft-atelier.webp',
+      detail: '/images/shoes/aesthetic-sneaker-noir.webp'
     },
     badge: 'BESTSELLER',
     inStock: true,

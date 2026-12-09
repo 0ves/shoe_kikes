@@ -16,7 +16,7 @@ export function useSeo({
   description,
   canonical,
   ogType = 'website',
-  ogImage = 'https://theshoekicks.com/images/shoes/aesthetic-oxford-noir.jpg',
+  ogImage = 'https://theshoekicks.com/images/shoes/aesthetic-oxford-noir.webp',
   ogImageAlt = 'The Shoe Kicks Handcrafted Luxury Footwear, Camp, Pune',
   jsonLd,
   keywords

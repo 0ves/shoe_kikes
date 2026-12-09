@@ -52,9 +52,8 @@ export const SpatialHero: React.FC<SpatialHeroProps> = ({
   // Mode: Default to 'video' at first as requested!
   const [viewMode, setViewMode] = useState<'video' | 'scrub'>('video');
 
-  // Video & Audio synchronization refs
+  // Video playback ref
   const videoRef = useRef<HTMLVideoElement>(null);
-  const audioRef = useRef<HTMLAudioElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const [isVideoPlaying, setIsVideoPlaying] = useState(true);
@@ -109,10 +108,10 @@ export const SpatialHero: React.FC<SpatialHeroProps> = ({
       price: 7.17,
       productIdx: 0,
       angles: [
-        { label: '01 GRADIENT', sublabel: 'Luxury Studio Gradient', image: '/images/cleaner/cleaner-luxury-gradient.jpg', rotationDeg: '0°' },
-        { label: '02 COLORBLOCK', sublabel: 'Editorial Pop Studio', image: '/images/cleaner/cleaner-colorblock-pop.jpg', rotationDeg: '45°' },
-        { label: '03 OBSIDIAN', sublabel: 'Studio Marble Pedestal', image: '/images/cleaner/cleaner-studio-hero.jpg', rotationDeg: '90°' },
-        { label: '04 CARE KIT', sublabel: 'Atelier Set with Brush', image: '/images/cleaner/cleaner-lifestyle-kit.jpg', rotationDeg: '180°' }
+        { label: '01 GRADIENT', sublabel: 'Luxury Studio Gradient', image: '/images/cleaner/cleaner-luxury-gradient.webp', rotationDeg: '0°' },
+        { label: '02 COLORBLOCK', sublabel: 'Editorial Pop Studio', image: '/images/cleaner/cleaner-colorblock-pop.webp', rotationDeg: '45°' },
+        { label: '03 OBSIDIAN', sublabel: 'Studio Marble Pedestal', image: '/images/cleaner/cleaner-studio-hero.webp', rotationDeg: '90°' },
+        { label: '04 CARE KIT', sublabel: 'Atelier Set with Brush', image: '/images/cleaner/cleaner-lifestyle-kit.webp', rotationDeg: '180°' }
       ],
       hotspots: [
         { id: 'hc1', x: 50, y: 32, title: 'Instant Micro-Foam Pump', detail: 'Aeration pump creates dense foam without water soaking' },
@@ -127,10 +126,10 @@ export const SpatialHero: React.FC<SpatialHeroProps> = ({
       price: 520,
       productIdx: 5,
       angles: [
-        { label: '01 VITELLO', sublabel: 'Pure White Calf', image: '/images/shoes/aesthetic-sneaker-white.jpg', rotationDeg: '0°' },
-        { label: '02 OBSIDIAN', sublabel: 'Triple Noir Nappa', image: '/images/shoes/aesthetic-sneaker-noir.jpg', rotationDeg: '45°' },
-        { label: '03 CONTRAST', sublabel: 'Margom Cupsole', image: '/images/shoes/sneaker-white-sole.jpg', rotationDeg: '90°' },
-        { label: '04 ATELIER', sublabel: 'Perimeter Stitch', image: '/images/shoes/aesthetic-craft-atelier.jpg', rotationDeg: '180°' }
+        { label: '01 VITELLO', sublabel: 'Pure White Calf', image: '/images/shoes/aesthetic-sneaker-white.webp', rotationDeg: '0°' },
+        { label: '02 OBSIDIAN', sublabel: 'Triple Noir Nappa', image: '/images/shoes/aesthetic-sneaker-noir.webp', rotationDeg: '45°' },
+        { label: '03 CONTRAST', sublabel: 'Margom Cupsole', image: '/images/shoes/sneaker-white-sole.webp', rotationDeg: '90°' },
+        { label: '04 ATELIER', sublabel: 'Perimeter Stitch', image: '/images/shoes/aesthetic-craft-atelier.webp', rotationDeg: '180°' }
       ],
       hotspots: [
         { id: 'h1', x: 48, y: 76, title: 'Margom Cupsole', detail: '360° sidewall lockstitch' },
@@ -145,10 +144,10 @@ export const SpatialHero: React.FC<SpatialHeroProps> = ({
       price: 1190,
       productIdx: 1,
       angles: [
-        { label: '01 PROFILE', sublabel: 'Sculpted Silhouette', image: '/images/shoes/aesthetic-oxford-noir.jpg', rotationDeg: '0°' },
-        { label: '02 QUARTER', sublabel: '45° Studio Angle', image: '/images/shoes/oxford-studio-angle.jpg', rotationDeg: '45°' },
-        { label: '03 PATINA', sublabel: 'Tuscan Burnish', image: '/images/shoes/aesthetic-oxford-cognac.jpg', rotationDeg: '90°' },
-        { label: '04 ATELIER', sublabel: 'Welt & Stitching', image: '/images/shoes/aesthetic-craft-atelier.jpg', rotationDeg: '180°' }
+        { label: '01 PROFILE', sublabel: 'Sculpted Silhouette', image: '/images/shoes/aesthetic-oxford-noir.webp', rotationDeg: '0°' },
+        { label: '02 QUARTER', sublabel: '45° Studio Angle', image: '/images/shoes/oxford-studio-angle.webp', rotationDeg: '45°' },
+        { label: '03 PATINA', sublabel: 'Tuscan Burnish', image: '/images/shoes/aesthetic-oxford-cognac.webp', rotationDeg: '90°' },
+        { label: '04 ATELIER', sublabel: 'Welt & Stitching', image: '/images/shoes/aesthetic-craft-atelier.webp', rotationDeg: '180°' }
       ],
       hotspots: [
         { id: 'h3', x: 48, y: 68, title: 'Goodyear Welt', detail: 'Closed-channel hand lockstitch' },
@@ -163,10 +162,10 @@ export const SpatialHero: React.FC<SpatialHeroProps> = ({
       price: 740,
       productIdx: 4,
       angles: [
-        { label: '01 HORSEBIT', sublabel: 'Noir Boxcalf', image: '/images/shoes/aesthetic-loafer-noir.jpg', rotationDeg: '0°' },
-        { label: '02 VENETIAN', sublabel: 'Tuscan Tan Patina', image: '/images/shoes/aesthetic-loafer-brown.jpg', rotationDeg: '45°' },
-        { label: '03 PENNY', sublabel: 'Classic Saddle Strap', image: '/images/shoes/loafer-penny.jpg', rotationDeg: '90°' },
-        { label: '04 ATELIER', sublabel: 'Hand-Sewn Apron', image: '/images/shoes/aesthetic-craft-atelier.jpg', rotationDeg: '180°' }
+        { label: '01 HORSEBIT', sublabel: 'Noir Boxcalf', image: '/images/shoes/aesthetic-loafer-noir.webp', rotationDeg: '0°' },
+        { label: '02 VENETIAN', sublabel: 'Tuscan Tan Patina', image: '/images/shoes/aesthetic-loafer-brown.webp', rotationDeg: '45°' },
+        { label: '03 PENNY', sublabel: 'Classic Saddle Strap', image: '/images/shoes/loafer-penny.webp', rotationDeg: '90°' },
+        { label: '04 ATELIER', sublabel: 'Hand-Sewn Apron', image: '/images/shoes/aesthetic-craft-atelier.webp', rotationDeg: '180°' }
       ],
       hotspots: [
         { id: 'h5', x: 52, y: 46, title: '18K Gold Bit', detail: 'Solid electroplated brass' },
@@ -181,10 +180,10 @@ export const SpatialHero: React.FC<SpatialHeroProps> = ({
       price: 890,
       productIdx: 3,
       angles: [
-        { label: '01 NOIR', sublabel: 'Wholecut Silhouette', image: '/images/shoes/aesthetic-chelsea-noir.jpg', rotationDeg: '0°' },
-        { label: '02 STUDIO', sublabel: 'Shaft & Contour', image: '/images/shoes/chelsea-studio.jpg', rotationDeg: '45°' },
-        { label: '03 SUEDE', sublabel: 'Tuscan Reverse Suede', image: '/images/shoes/aesthetic-chelsea-suede.jpg', rotationDeg: '90°' },
-        { label: '04 ATELIER', sublabel: 'Sole & Lasting', image: '/images/shoes/aesthetic-craft-atelier.jpg', rotationDeg: '180°' }
+        { label: '01 NOIR', sublabel: 'Wholecut Silhouette', image: '/images/shoes/aesthetic-chelsea-noir.webp', rotationDeg: '0°' },
+        { label: '02 STUDIO', sublabel: 'Shaft & Contour', image: '/images/shoes/chelsea-studio.webp', rotationDeg: '45°' },
+        { label: '03 SUEDE', sublabel: 'Tuscan Reverse Suede', image: '/images/shoes/aesthetic-chelsea-suede.webp', rotationDeg: '90°' },
+        { label: '04 ATELIER', sublabel: 'Sole & Lasting', image: '/images/shoes/aesthetic-craft-atelier.webp', rotationDeg: '180°' }
       ],
       hotspots: [
         { id: 'h7', x: 52, y: 72, title: 'Storm Welt 360°', detail: 'Moisture-sealed all-weather' },
@@ -224,13 +223,6 @@ export const SpatialHero: React.FC<SpatialHeroProps> = ({
         current: formatTime(cur),
         total: isNaN(dur) ? '0:00' : formatTime(dur)
       });
-
-      // Keep audio synced with video
-      if (audioRef.current && !isVideoMuted) {
-        if (Math.abs(audioRef.current.currentTime - cur) > 0.3) {
-          audioRef.current.currentTime = cur;
-        }
-      }
     }
   };
 
@@ -239,15 +231,9 @@ export const SpatialHero: React.FC<SpatialHeroProps> = ({
     if (!videoRef.current) return;
     if (videoRef.current.paused) {
       videoRef.current.play();
-      if (audioRef.current && !isVideoMuted) {
-        audioRef.current.play();
-      }
       setIsVideoPlaying(true);
     } else {
       videoRef.current.pause();
-      if (audioRef.current) {
-        audioRef.current.pause();
-      }
       setIsVideoPlaying(false);
     }
   };
@@ -260,15 +246,6 @@ export const SpatialHero: React.FC<SpatialHeroProps> = ({
     if (videoRef.current) {
       videoRef.current.muted = nextMuted;
     }
-
-    if (audioRef.current && videoRef.current) {
-      if (nextMuted) {
-        audioRef.current.pause();
-      } else {
-        audioRef.current.currentTime = videoRef.current.currentTime;
-        audioRef.current.play().catch(() => {});
-      }
-    }
   };
 
   // Seek video by clicking timeline
@@ -276,11 +253,7 @@ export const SpatialHero: React.FC<SpatialHeroProps> = ({
     if (!videoRef.current) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const pos = (e.clientX - rect.left) / rect.width;
-    const targetTime = pos * videoRef.current.duration;
-    videoRef.current.currentTime = targetTime;
-    if (audioRef.current) {
-      audioRef.current.currentTime = targetTime;
-    }
+    videoRef.current.currentTime = pos * videoRef.current.duration;
   };
 
   // Toggle fullscreen
@@ -547,11 +520,10 @@ export const SpatialHero: React.FC<SpatialHeroProps> = ({
         {viewMode === 'video' ? (
           <div className="relative w-full max-w-4xl h-[48vh] sm:h-[56vh] md:h-[62vh] rounded-3xl overflow-hidden border border-white/10 shadow-2xl backdrop-blur-md group animate-in fade-in zoom-in-95 duration-500 flex items-center justify-center bg-black">
             
-            {/* Concept Shoe 3D Animation Video */}
+            {/* Concept Shoe 3D Animation Video (WebM VP9 + H.264 MP4 fallback) */}
             <video
               ref={videoRef}
-              src="/videos/hero-concept-shoe.mp4"
-              poster="/videos/hero-poster.jpg"
+              poster="/videos/hero-poster.webp"
               preload="metadata"
               autoPlay
               loop
@@ -559,15 +531,10 @@ export const SpatialHero: React.FC<SpatialHeroProps> = ({
               playsInline
               onTimeUpdate={handleTimeUpdate}
               className="w-full h-full object-cover select-none filter contrast-105"
-            />
-
-            {/* Synchronized Audio Track loaded on demand when unmuted */}
-            <audio
-              ref={audioRef}
-              src="/videos/egeon-concept-audio.m4a"
-              preload="none"
-              loop
-            />
+            >
+              <source src="/videos/hero-concept-shoe.webm" type="video/webm" />
+              <source src="/videos/hero-concept-shoe.mp4" type="video/mp4" />
+            </video>
 
             {/* Ultra-Clean Bottom Progress Line */}
             <div 

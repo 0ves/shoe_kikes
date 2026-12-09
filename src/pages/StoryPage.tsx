@@ -81,7 +81,7 @@ export const StoryPage: React.FC = () => {
           <div className="lg:col-span-6">
             <div className="relative aspect-[4/3] rounded-3xl overflow-hidden border border-white/10 shadow-2xl group bg-black">
               <img
-                src="/images/editorial/luxury-storefront.jpg"
+                src="/images/editorial/luxury-storefront.webp"
                 alt="The Shoe Kicks Camp Pune Flagship"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />

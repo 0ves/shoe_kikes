@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Star, X, MapPin, Check, Camera, ExternalLink, Copy, ThumbsUp, AlertCircle } from 'lucide-react';
-import confetti from 'canvas-confetti';
 import { useTheme } from '../../context/ThemeContext';
 
 export interface NewReviewSubmission {
@@ -99,7 +98,7 @@ export const GoogleReviewModal: React.FC<GoogleReviewModalProps> = ({
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!authorName.trim()) {
       setErrorMsg('Please enter your name.');
@@ -123,8 +122,9 @@ export const GoogleReviewModal: React.FC<GoogleReviewModalProps> = ({
       // Ignore clipboard fallback error
     }
 
-    // Trigger celebratory confetti
+    // Trigger celebratory confetti dynamically
     try {
+      const { default: confetti } = await import('canvas-confetti');
       confetti({
         particleCount: 75,
         spread: 70,

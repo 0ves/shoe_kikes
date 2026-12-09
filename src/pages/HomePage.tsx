@@ -1,12 +1,21 @@
-import React, { useState } from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { Product, ShoeCategory } from '../types';
 import { useSeo } from '../hooks/useSeo';
 import { SpatialHero } from '../components/hero/SpatialHero';
-import { PerfumeLuxuryGrid } from '../components/showcase/PerfumeLuxuryGrid';
-import { ShoeCleanerShowcase } from '../components/showcase/ShoeCleanerShowcase';
-import { CustomerReviewsWall } from '../components/social/CustomerReviewsWall';
-import { CampPuneAtelier } from '../components/local/CampPuneAtelier';
+
+const ShoeCleanerShowcase = lazy(() =>
+  import('../components/showcase/ShoeCleanerShowcase').then(m => ({ default: m.ShoeCleanerShowcase }))
+);
+const PerfumeLuxuryGrid = lazy(() =>
+  import('../components/showcase/PerfumeLuxuryGrid').then(m => ({ default: m.PerfumeLuxuryGrid }))
+);
+const CampPuneAtelier = lazy(() =>
+  import('../components/local/CampPuneAtelier').then(m => ({ default: m.CampPuneAtelier }))
+);
+const CustomerReviewsWall = lazy(() =>
+  import('../components/social/CustomerReviewsWall').then(m => ({ default: m.CustomerReviewsWall }))
+);
 
 interface HomePageProps {
   products: Product[];
@@ -26,7 +35,7 @@ export const HomePage: React.FC<HomePageProps> = ({
     title: 'The Shoe Kicks™ | Luxury Handcrafted Shoes & Bespoke Footwear Atelier | Camp, Pune',
     description: 'The Shoe Kicks is an artisanal bespoke footwear atelier & luxury shoe store on Kolsa Lane, MG Road, Camp, Pune. 360° Goodyear welt oxfords, Chelsea boots, sculpted loafers & luxury kicks. Direct concierge: +91 73500 51590.',
     canonical: 'https://theshoekicks.com/',
-    ogImage: 'https://theshoekicks.com/images/shoes/aesthetic-oxford-noir.jpg',
+    ogImage: 'https://theshoekicks.com/images/shoes/aesthetic-oxford-noir.webp',
     keywords: 'The Shoe Kicks, luxury shoes Pune, shoe store Camp Pune, Kolsa Lane shoe store, MG Road Camp shoes, bespoke footwear Pune, handmade leather shoes India, Goodyear welted shoes Pune'
   });
 
@@ -39,22 +48,25 @@ export const HomePage: React.FC<HomePageProps> = ({
         featuredProducts={featuredProducts}
       />
 
-      {/* 2. Flagship Product: Foaming Shoe Cleaner (150ml) & Razorpay Checkout */}
-      <ShoeCleanerShowcase onOpenQuickView={onOpenQuickView} />
+      {/* Below-the-fold sections lazy-loaded for minimal initial JS & faster first paint */}
+      <Suspense fallback={<div className="min-h-screen" />}>
+        {/* 2. Flagship Product: Foaming Shoe Cleaner (150ml) & Razorpay Checkout */}
+        <ShoeCleanerShowcase onOpenQuickView={onOpenQuickView} />
 
-      {/* 3. Footwear Collection Grid */}
-      <PerfumeLuxuryGrid
-        products={products}
-        selectedCategory={selectedCategory}
-        onSelectCategory={setSelectedCategory}
-        onOpenQuickView={onOpenQuickView}
-      />
+        {/* 3. Footwear Collection Grid */}
+        <PerfumeLuxuryGrid
+          products={products}
+          selectedCategory={selectedCategory}
+          onSelectCategory={setSelectedCategory}
+          onOpenQuickView={onOpenQuickView}
+        />
 
-      {/* 4. Camp, Pune Flagship Store */}
-      <CampPuneAtelier />
+        {/* 4. Camp, Pune Flagship Store */}
+        <CampPuneAtelier />
 
-      {/* 5. Google Maps Reviews & Direct Review Box */}
-      <CustomerReviewsWall />
+        {/* 5. Google Maps Reviews & Direct Review Box */}
+        <CustomerReviewsWall />
+      </Suspense>
     </main>
   );
 };

@@ -100,7 +100,7 @@ export const BoutiquePage: React.FC = () => {
           {/* Main Storefront Image (7 Cols) */}
           <div className="lg:col-span-7 rounded-3xl overflow-hidden border border-white/10 relative group aspect-[16/10] bg-black shadow-2xl">
             <img
-              src="/images/editorial/luxury-storefront.jpg"
+              src="/images/editorial/luxury-storefront.webp"
               alt="The Shoe Kicks Luxury Flagship Storefront, Kolsa Lane, Camp, Pune"
               className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             />
@@ -120,7 +120,7 @@ export const BoutiquePage: React.FC = () => {
           {/* Interior Salon Image (5 Cols) */}
           <div className="lg:col-span-5 rounded-3xl overflow-hidden border border-white/10 relative group aspect-[16/10] lg:aspect-auto bg-black shadow-2xl">
             <img
-              src="/images/editorial/camp-pune-boutique.jpg"
+              src="/images/editorial/camp-pune-boutique.webp"
               alt="The Shoe Kicks Private Bespoke Fitting Salon, Camp, Pune"
               className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             />

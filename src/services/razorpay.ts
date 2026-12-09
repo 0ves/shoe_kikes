@@ -118,7 +118,7 @@ export const launchRazorpayPayment = async (config: RazorpayCheckoutConfig): Pro
       currency: 'INR',
       name: 'The Shoe Kicks™',
       description: config.description || 'Bespoke Footwear & Foaming Cleaner',
-      image: 'https://theshoekicks.com/images/cleaner/cleaner-studio-hero.jpg',
+      image: 'https://theshoekicks.com/images/cleaner/cleaner-studio-hero.webp',
       handler: function (response: any) {
         const successData: RazorpaySuccessResponse = {
           razorpay_payment_id: response.razorpay_payment_id || `pay_${Math.random().toString(36).substring(2, 11)}`,

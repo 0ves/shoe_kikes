@@ -23,7 +23,7 @@ export const ContactPage: React.FC = () => {
       mainEntity: {
         '@type': 'ShoeStore',
         name: 'The Shoe Kicks',
-        image: 'https://theshoekicks.com/images/shoes/aesthetic-oxford-noir.jpg',
+        image: 'https://theshoekicks.com/images/shoes/aesthetic-oxford-noir.webp',
         telephone: '+91 73500 51590',
         email: 'concierge@theshoekicks.com',
         priceRange: '₹₹₹₹',
@@ -285,7 +285,7 @@ export const ContactPage: React.FC = () => {
           <div className="lg:col-span-5 space-y-6">
             <div className="rounded-3xl overflow-hidden border border-white/10 bg-black aspect-[4/3] shadow-xl relative group">
               <img
-                src="/images/editorial/luxury-storefront.jpg"
+                src="/images/editorial/luxury-storefront.webp"
                 alt="The Shoe Kicks Kolsa Lane, Camp, Pune"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />

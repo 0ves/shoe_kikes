@@ -22,7 +22,7 @@ export const ComfortInnovation: React.FC = () => {
       ],
       stat: '85%',
       statLabel: 'Shock Reduction',
-      image: '/images/shoes/aesthetic-craft-atelier.jpg'
+      image: '/images/shoes/aesthetic-craft-atelier.webp'
     },
     {
       id: 'indian-fit',
@@ -39,7 +39,7 @@ export const ComfortInnovation: React.FC = () => {
       ],
       stat: '0',
       statLabel: 'Break-in Blisters',
-      image: '/images/shoes/aesthetic-loafer-noir.jpg'
+      image: '/images/shoes/aesthetic-loafer-noir.webp'
     },
     {
       id: 'featherlight',
@@ -56,7 +56,7 @@ export const ComfortInnovation: React.FC = () => {
       ],
       stat: '<320g',
       statLabel: 'Per Shoe Weight',
-      image: '/images/shoes/aesthetic-craft-atelier.jpg'
+      image: '/images/shoes/aesthetic-craft-atelier.webp'
     },
     {
       id: 'breathable',
@@ -73,7 +73,7 @@ export const ComfortInnovation: React.FC = () => {
       ],
       stat: '24h',
       statLabel: 'Odor-Free Freshness',
-      image: '/images/shoes/aesthetic-oxford-noir.jpg'
+      image: '/images/shoes/aesthetic-oxford-noir.webp'
     }
   ];
 

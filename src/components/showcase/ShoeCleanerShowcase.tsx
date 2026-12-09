@@ -21,7 +21,7 @@ export const ShoeCleanerShowcase: React.FC<ShoeCleanerShowcaseProps> = ({
 
   const cleanerProduct = PRODUCTS.find(p => p.id === 'sk-cleaner-150') || PRODUCTS[0];
 
-  const [activeImage, setActiveImage] = useState<string>('/images/cleaner/cleaner-luxury-gradient.jpg');
+  const [activeImage, setActiveImage] = useState<string>('/images/cleaner/cleaner-luxury-gradient.webp');
   const [selectedBundle, setSelectedBundle] = useState<'single' | 'kit'>('single');
   const [isRazorpayOpen, setIsRazorpayOpen] = useState(false);
   const [addedToast, setAddedToast] = useState(false);
@@ -41,10 +41,10 @@ export const ShoeCleanerShowcase: React.FC<ShoeCleanerShowcaseProps> = ({
   };
 
   const galleryImages = [
-    { label: 'Studio Gradient', src: '/images/cleaner/cleaner-luxury-gradient.jpg' },
-    { label: 'Pop Editorial', src: '/images/cleaner/cleaner-colorblock-pop.jpg' },
-    { label: 'Obsidian Hero', src: '/images/cleaner/cleaner-studio-hero.jpg' },
-    { label: 'Atelier Care Kit', src: '/images/cleaner/cleaner-lifestyle-kit.jpg' }
+    { label: 'Studio Gradient', src: '/images/cleaner/cleaner-luxury-gradient.webp' },
+    { label: 'Pop Editorial', src: '/images/cleaner/cleaner-colorblock-pop.webp' },
+    { label: 'Obsidian Hero', src: '/images/cleaner/cleaner-studio-hero.webp' },
+    { label: 'Atelier Care Kit', src: '/images/cleaner/cleaner-lifestyle-kit.webp' }
   ];
 
   return (
@@ -178,7 +178,7 @@ export const ShoeCleanerShowcase: React.FC<ShoeCleanerShowcaseProps> = ({
                 type="button"
                 onClick={() => {
                   setSelectedBundle('single');
-                  setActiveImage('/images/cleaner/cleaner-studio-hero.jpg');
+                  setActiveImage('/images/cleaner/cleaner-studio-hero.webp');
                 }}
                 className={`p-3.5 rounded-2xl border text-left transition-all ${
                   selectedBundle === 'single'
@@ -199,7 +199,7 @@ export const ShoeCleanerShowcase: React.FC<ShoeCleanerShowcaseProps> = ({
                 type="button"
                 onClick={() => {
                   setSelectedBundle('kit');
-                  setActiveImage('/images/cleaner/cleaner-lifestyle-kit.jpg');
+                  setActiveImage('/images/cleaner/cleaner-lifestyle-kit.webp');
                 }}
                 className={`p-3.5 rounded-2xl border text-left transition-all relative ${
                   selectedBundle === 'kit'

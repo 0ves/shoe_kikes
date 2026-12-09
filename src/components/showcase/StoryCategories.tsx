@@ -19,14 +19,14 @@ export const StoryCategories: React.FC<StoryCategoriesProps> = ({
       id: 'all' as ShoeCategory,
       title: 'All Silhouettes',
       subtitle: 'Complete Vault',
-      image: '/images/shoes/aesthetic-oxford-noir.jpg',
+      image: '/images/shoes/aesthetic-oxford-noir.webp',
       badge: 'ALL 8'
     },
     {
       id: 'luxury-sneakers' as ShoeCategory,
       title: 'Sovereign Kicks',
       subtitle: 'Urban Streetwear',
-      image: '/images/shoes/aesthetic-sneaker-white.jpg',
+      image: '/images/shoes/aesthetic-sneaker-white.webp',
       badge: 'HOT DROP',
       isHot: true
     },
@@ -34,28 +34,28 @@ export const StoryCategories: React.FC<StoryCategoriesProps> = ({
       id: 'oxfords' as ShoeCategory,
       title: 'Imperial Oxfords',
       subtitle: 'Hand-Welted 360°',
-      image: '/images/shoes/aesthetic-oxford-cognac.jpg',
+      image: '/images/shoes/aesthetic-oxford-cognac.webp',
       badge: 'FORMAL'
     },
     {
       id: 'loafers' as ShoeCategory,
       title: 'Sculpted Loafers',
       subtitle: 'Belgian & Horsebit',
-      image: '/images/shoes/aesthetic-loafer-noir.jpg',
+      image: '/images/shoes/aesthetic-loafer-noir.webp',
       badge: 'TIMELESS'
     },
     {
       id: 'chelsea-boots' as ShoeCategory,
       title: 'Chelsea Boots',
       subtitle: 'Ankle Armour',
-      image: '/images/shoes/aesthetic-chelsea-noir.jpg',
+      image: '/images/shoes/aesthetic-chelsea-noir.webp',
       badge: 'ICONIC'
     },
     {
       id: 'limited-edition' as ShoeCategory,
       title: 'Atelier Vault',
       subtitle: 'Rare Patinas',
-      image: '/images/shoes/aesthetic-monkstrap-cognac.jpg',
+      image: '/images/shoes/aesthetic-monkstrap-cognac.webp',
       badge: 'LIMITED',
       isAtelier: true
     },
@@ -63,7 +63,7 @@ export const StoryCategories: React.FC<StoryCategoriesProps> = ({
       id: 'shoe-care' as ShoeCategory,
       title: 'Foam Cleaner',
       subtitle: '150ml Self-Foaming',
-      image: '/images/cleaner/cleaner-studio-hero.jpg',
+      image: '/images/cleaner/cleaner-studio-hero.webp',
       badge: 'ATELIER CARE',
       isHot: true
     }

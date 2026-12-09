@@ -26,7 +26,7 @@ export const ShoppableLookbook: React.FC<ShoppableLookbookProps> = ({
       id: 1,
       title: 'Look 01: The Street Tailoring Silhouette',
       subtitle: 'Charcoal Pleated Trousers with Sovereign Kicks',
-      image: '/images/shoes/aesthetic-sneaker-noir.jpg',
+      image: '/images/shoes/aesthetic-sneaker-noir.webp',
       tag: 'STREET LUXE',
       product: products.find(p => p.category === 'luxury-sneakers') || products[0],
       hotspot: { x: '52%', y: '82%' }
@@ -35,7 +35,7 @@ export const ShoppableLookbook: React.FC<ShoppableLookbookProps> = ({
       id: 2,
       title: 'Look 02: Sartorial Royal Atelier',
       subtitle: 'Bespoke Double-Breasted Suit & Imperial Oxford',
-      image: '/images/shoes/aesthetic-oxford-cognac.jpg',
+      image: '/images/shoes/aesthetic-oxford-cognac.webp',
       tag: 'ROYAL BESPOKE',
       product: products[0],
       hotspot: { x: '48%', y: '85%' }
@@ -44,7 +44,7 @@ export const ShoppableLookbook: React.FC<ShoppableLookbookProps> = ({
       id: 3,
       title: 'Look 03: Raw Selvedge Weekend Roaming',
       subtitle: 'Japanese Kuroki Denim & Chelsea Boot',
-      image: '/images/shoes/aesthetic-chelsea-noir.jpg',
+      image: '/images/shoes/aesthetic-chelsea-noir.webp',
       tag: 'HERITAGE CASUAL',
       product: products.find(p => p.category === 'chelsea-boots') || products[1],
       hotspot: { x: '50%', y: '80%' }

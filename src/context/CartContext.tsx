@@ -1,6 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import type { CartItem, Product, ShoeColorway } from '../types';
-import confetti from 'canvas-confetti';
 
 interface CartContextType {
   items: CartItem[];
@@ -120,6 +119,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setCheckoutSuccess(true);
     setItems([]);
     try {
+      const { default: confetti } = await import('canvas-confetti');
       confetti({
         particleCount: 100,
         spread: 70,
