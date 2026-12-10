@@ -17,7 +17,6 @@ import { HomePage } from './pages/HomePage';
 // Route-level & modal-level code splitting to keep initial JS lightweight
 const CollectionPage = lazy(() => import('./pages/CollectionPage').then(m => ({ default: m.CollectionPage })));
 const ProductDetailPage = lazy(() => import('./pages/ProductDetailPage').then(m => ({ default: m.ProductDetailPage })));
-const BoutiquePage = lazy(() => import('./pages/BoutiquePage').then(m => ({ default: m.BoutiquePage })));
 const CraftsmanshipPage = lazy(() => import('./pages/CraftsmanshipPage').then(m => ({ default: m.CraftsmanshipPage })));
 const StoryPage = lazy(() => import('./pages/StoryPage').then(m => ({ default: m.StoryPage })));
 const ContactPage = lazy(() => import('./pages/ContactPage').then(m => ({ default: m.ContactPage })));
@@ -81,7 +80,6 @@ const ShoeStoreContent: React.FC = () => {
                   />
                 }
               />
-              <Route path="/boutique" element={<BoutiquePage />} />
               <Route path="/craftsmanship" element={<CraftsmanshipPage />} />
               <Route path="/story" element={<StoryPage />} />
               <Route path="/contact" element={<ContactPage />} />

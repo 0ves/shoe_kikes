@@ -29,7 +29,6 @@ export const Navbar: React.FC<NavbarProps> = () => {
 
   const navLinks = [
     { label: 'Collection', path: '/collection' },
-    { label: 'Atelier', path: '/boutique' },
     { label: 'Craft', path: '/craftsmanship' },
     { label: 'Contact', path: '/contact' }
   ];
@@ -217,10 +216,9 @@ export const Navbar: React.FC<NavbarProps> = () => {
           }`}>
             {[
               { label: 'Collection', path: '/collection' },
-              { label: 'Camp Pune Atelier', path: '/boutique' },
               { label: 'Craftsmanship', path: '/craftsmanship' },
               { label: 'Our Story', path: '/story' },
-              { label: 'Contact & Atelier', path: '/contact' }
+              { label: 'Contact & Store', path: '/contact' }
             ].map((link) => (
               <Link
                 key={link.label}

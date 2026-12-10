@@ -494,10 +494,10 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({
 
           <div className="flex flex-col sm:flex-row items-center gap-3 flex-shrink-0">
             <Link
-              to="/boutique"
+              to="/contact"
               className="px-8 py-3.5 rounded-full bg-gold-gradient text-black font-semibold text-xs uppercase tracking-widest hover:opacity-95 shadow-lg active:scale-95 transition-all text-center"
             >
-              Visit Pune Atelier
+              Visit Camp Pune Store
             </Link>
             <a
               href="tel:+917350051590"

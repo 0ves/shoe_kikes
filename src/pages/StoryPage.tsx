@@ -155,10 +155,10 @@ export const StoryPage: React.FC = () => {
         </p>
         <div className="pt-2 flex justify-center gap-3">
           <Link
-            to="/boutique"
+            to="/contact"
             className="px-8 py-3.5 rounded-full bg-gold-gradient text-black font-semibold text-xs uppercase tracking-widest hover:opacity-95 shadow-lg"
           >
-            Visit Camp Pune Atelier
+            Visit Camp Pune Store
           </Link>
           <Link
             to="/collection"

@@ -86,15 +86,7 @@
     <priority>0.95</priority>
   </url>
 
-  <!-- 3. Camp, Pune Flagship Atelier & VIP Salon Reservation -->
-  <url>
-    <loc>https://theshoekicks.com/boutique</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- 4. Heritage, Leathers & Goodyear Craftsmanship -->
+  <!-- 3. Heritage, Leathers & Goodyear Craftsmanship -->
   <url>
     <loc>https://theshoekicks.com/craftsmanship</loc>
     <lastmod>2026-11-25</lastmod>

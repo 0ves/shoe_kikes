@@ -28,7 +28,7 @@ describe('Technical SEO & Discovery Assets Audit', () => {
     // All primary routes
     expect(content).toContain('<loc>https://theshoekicks.com/</loc>');
     expect(content).toContain('<loc>https://theshoekicks.com/collection</loc>');
-    expect(content).toContain('<loc>https://theshoekicks.com/boutique</loc>');
+    expect(content).not.toContain('<loc>https://theshoekicks.com/boutique</loc>');
     expect(content).toContain('<loc>https://theshoekicks.com/craftsmanship</loc>');
     expect(content).toContain('<loc>https://theshoekicks.com/story</loc>');
     expect(content).toContain('<loc>https://theshoekicks.com/contact</loc>');
