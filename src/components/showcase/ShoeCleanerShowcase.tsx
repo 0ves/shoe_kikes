@@ -296,7 +296,7 @@ export const ShoeCleanerShowcase: React.FC<ShoeCleanerShowcaseProps> = ({
           name: '',
           email: 'concierge@theshoekicks.com',
           phone: '',
-          address: 'Kolsa Lane, Camp, Pune - 411001'
+          address: 'Camp, Pune, Maharashtra'
         }}
         onSuccess={() => {
           setIsRazorpayOpen(false);

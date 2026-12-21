@@ -44,9 +44,9 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({
 
   useSeo({
     title: `${currentCategoryName} | The Shoe Kicks Atelier, Camp, Pune`,
-    description: `Discover ${currentCategoryName.toLowerCase()} crafted from French boxcalf and Goodyear welted soles. Handcrafted at The Shoe Kicks flagship atelier, Kolsa Lane, MG Road, Camp, Pune - 411001. Concierge +91 73500 51590.`,
+    description: `Discover ${currentCategoryName.toLowerCase()} crafted from French boxcalf and Goodyear welted soles. Handcrafted at The Shoe Kicks flagship atelier in Camp, Pune. Concierge +91 73500 51590.`,
     canonical: `https://theshoekicks.com/collection${selectedCategory !== 'all' ? `?cat=${selectedCategory}` : ''}`,
-    keywords: `${currentCategoryName}, bespoke shoes Pune, Goodyear welted Camp Pune, formal shoes MG Road, luxury footwear India`,
+    keywords: `${currentCategoryName}, bespoke shoes Pune, Goodyear welted Camp Pune, luxury footwear India`,
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
@@ -489,7 +489,7 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({
               Want a Tailored Last or Rare Exotic Leather?
             </h3>
             <p className={`text-xs sm:text-sm max-w-lg ${isDark ? 'text-zinc-400' : 'text-zinc-700'}`}>
-              Visit our flagship salon on Kolsa Lane, MG Road, Camp, Pune. Our Master Cobbler creates one-off lasts customized to your individual arches and foot measurements.
+              Visit our flagship salon in Camp, Pune. Our Master Cobbler creates one-off lasts customized to your individual arches and foot measurements.
             </p>
           </div>
 

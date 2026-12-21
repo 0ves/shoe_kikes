@@ -10,7 +10,7 @@ export const AnnouncementBar: React.FC = () => {
   const announcements = [
     {
       icon: <MapPin className="w-3.5 h-3.5 text-amber-400" />,
-      text: '📍 Flagship Store: Kolsa Lane, MG Road, Camp, Pune - 411001 • Call: +91 73500 51590',
+      text: '📍 Flagship Store: Camp, Pune • Call: +91 73500 51590',
       badge: 'CAMP, PUNE',
       phone: '+917350051590'
     },

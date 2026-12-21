@@ -47,7 +47,7 @@ const ProductDetailView: React.FC<ProductDetailViewProps> = ({
 
   useSeo({
     title: `${product.name} | The Shoe Kicks Atelier, Camp, Pune`,
-    description: `${product.description} Handcrafted from French boxcalf leather with 360° Goodyear welt. Flagship store: Kolsa Lane, MG Road, Camp, Pune. Tel: +91 73500 51590.`,
+    description: `${product.description} Handcrafted from French boxcalf leather with 360° Goodyear welt. Flagship store: Camp, Pune. Tel: +91 73500 51590.`,
     canonical: `https://theshoekicks.com/product/${product.id}`,
     ogType: 'product',
     ogImage: `https://theshoekicks.com${product.images.hero}`,
@@ -81,10 +81,8 @@ const ProductDetailView: React.FC<ProductDetailViewProps> = ({
           telephone: '+91 73500 51590',
           address: {
             '@type': 'PostalAddress',
-            streetAddress: 'Kolsa Lane, MG Road, Camp',
-            addressLocality: 'Pune',
+            addressLocality: 'Camp, Pune',
             addressRegion: 'Maharashtra',
-            postalCode: '411001',
             addressCountry: 'IN'
           }
         }
@@ -473,7 +471,7 @@ const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                 <span className="text-[10px] font-mono text-emerald-400">Open Daily 9:00 AM – 10:00 PM</span>
               </div>
               <p className="text-xs font-medium">
-                📍 Kolsa Lane, MG Road, Camp, Pune - 411001, Maharashtra
+                📍 Camp, Pune, Maharashtra
               </p>
               <p className="text-[11px] text-zinc-400 leading-relaxed">
                 Try on this silhouette in person. Full 3D anatomical foot measuring, leather swatches, and private trial.
@@ -487,7 +485,7 @@ const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                   <span>+91 73500 51590</span>
                 </a>
                 <a
-                  href={`https://wa.me/917350051590?text=Hello%20The%20Shoe%20Kicks,%20I%20am%20interested%20in%20trying%20on%20${encodeURIComponent(product.name)}%20at%20your%20Kolsa%20Lane,%20Camp,%20Pune%20boutique.`}
+                  href={`https://wa.me/917350051590?text=Hello%20The%20Shoe%20Kicks,%20I%20am%20interested%20in%20trying%20on%20${encodeURIComponent(product.name)}%20at%20your%20Camp,%20Pune%20boutique.`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-mono font-bold flex items-center justify-center gap-1.5 transition-colors"
@@ -616,7 +614,7 @@ const ProductDetailView: React.FC<ProductDetailViewProps> = ({
           name: '',
           email: 'concierge@theshoekicks.com',
           phone: '',
-          address: 'Camp, Pune - 411001'
+          address: 'Camp, Pune, Maharashtra'
         }}
         onSuccess={(res) => {
           setIsRazorpayDirectOpen(false);

@@ -16,13 +16,7 @@ export const Footer: React.FC = () => {
               <BrandLogo layout="horizontal" size="md" variant="white" />
             </Link>
 
-            <div className="text-xs space-y-1" itemProp="address" itemScope itemType="https://schema.org/PostalAddress">
-              <p className="text-zinc-300">
-                <span itemProp="streetAddress">387 Kolsa Lane, MG Road, Camp</span>,{' '}
-                <span itemProp="addressLocality">Pune</span>,{' '}
-                <span itemProp="addressRegion">Maharashtra</span> —{' '}
-                <span itemProp="postalCode">411001</span>
-              </p>
+            <div className="text-xs space-y-1">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-mono pt-1">
                 <span className="text-emerald-400">Open Daily: 9:00 AM – 10:00 PM</span>
                 <span className="text-zinc-600">•</span>
@@ -31,7 +25,7 @@ export const Footer: React.FC = () => {
                 </a>
                 <span className="text-zinc-600">•</span>
                 <a
-                  href="https://www.google.com/maps/search/?api=1&query=The+Shoe+Kicks+387+Kolsa+Gali+MG+Road+Camp+Pune"
+                  href="https://www.google.com/maps/search/?api=1&query=The+Shoe+Kicks+Camp+Pune"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-amber-400 underline transition-colors"

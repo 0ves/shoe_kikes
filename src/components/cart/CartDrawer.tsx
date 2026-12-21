@@ -154,7 +154,7 @@ export const CartDrawer: React.FC = () => {
                     Amount Paid: <strong className="text-emerald-400">₹{razorpayPaymentDetails.amount.toLocaleString('en-IN')}</strong>
                   </div>
                   <div className="text-[10px] font-mono text-zinc-400">
-                    Atelier: Kolsa Lane, Camp, Pune - 411001
+                    Atelier: Camp, Pune
                   </div>
                 </div>
               ) : (
@@ -164,7 +164,7 @@ export const CartDrawer: React.FC = () => {
               )}
 
               <p className="text-xs text-zinc-300 max-w-sm font-light leading-relaxed">
-                Thank you for your patronage. Your order is logged at our Camp, Pune boutique atelier (Kolsa Lane, MG Road). Our master concierge (<a href="tel:+917350051590" className="text-amber-400 font-mono underline">+91 73500 51590</a>) will confirm dispatch and delivery details via WhatsApp.
+                Thank you for your patronage. Your order is logged at our Camp, Pune boutique atelier. Our master concierge (<a href="tel:+917350051590" className="text-amber-400 font-mono underline">+91 73500 51590</a>) will confirm dispatch and delivery details via WhatsApp.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center gap-2 pt-2">
@@ -342,7 +342,7 @@ export const CartDrawer: React.FC = () => {
                     <div className="p-3.5 rounded-xl bg-black/50 border border-[#d4af37]/30 space-y-1.5 text-xs">
                       <div className="flex justify-between text-zinc-400">
                         <span>Boutique Salon:</span>
-                        <span className="text-white font-medium text-right">Kolsa Lane, MG Road, Camp, Pune</span>
+                        <span className="text-white font-medium text-right">Camp, Pune</span>
                       </div>
                       <div className="flex justify-between text-zinc-400">
                         <span>Direct Concierge:</span>
@@ -517,7 +517,7 @@ export const CartDrawer: React.FC = () => {
                       <span>✓ Concierge +91 73500 51590</span>
                     </div>
                     <div className="text-[9px] font-mono text-zinc-500">
-                      Flagship Boutique: Kolsa Lane, MG Road, Camp, Pune - 411001
+                      Flagship Boutique: Camp, Pune
                     </div>
                   </div>
 
@@ -540,7 +540,7 @@ export const CartDrawer: React.FC = () => {
           name: formData.name,
           email: 'concierge@theshoekicks.com',
           phone: formData.phone,
-          address: formData.requests || 'Kolsa Lane, Camp, Pune - 411001'
+          address: formData.requests || 'Camp, Pune, Maharashtra'
         }}
         onSuccess={handleRazorpaySuccess}
       />

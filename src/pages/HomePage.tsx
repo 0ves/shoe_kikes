@@ -33,10 +33,10 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   useSeo({
     title: 'The Shoe Kicks™ | Luxury Handcrafted Shoes & Bespoke Footwear Atelier | Camp, Pune',
-    description: 'The Shoe Kicks is an artisanal bespoke footwear atelier & luxury shoe store on Kolsa Lane, MG Road, Camp, Pune. 360° Goodyear welt oxfords, Chelsea boots, sculpted loafers & luxury kicks. Direct concierge: +91 73500 51590.',
+    description: 'The Shoe Kicks is an artisanal bespoke footwear atelier & luxury shoe store in Camp, Pune. 360° Goodyear welt oxfords, Chelsea boots, sculpted loafers & luxury kicks. Direct concierge: +91 73500 51590.',
     canonical: 'https://theshoekicks.com/',
     ogImage: 'https://theshoekicks.com/images/shoes/aesthetic-oxford-noir.webp',
-    keywords: 'The Shoe Kicks, luxury shoes Pune, shoe store Camp Pune, Kolsa Lane shoe store, MG Road Camp shoes, bespoke footwear Pune, handmade leather shoes India, Goodyear welted shoes Pune'
+    keywords: 'The Shoe Kicks, luxury shoes Pune, shoe store Camp Pune, bespoke footwear Pune, handmade leather shoes India, Goodyear welted shoes Pune'
   });
 
   return (

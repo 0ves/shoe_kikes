@@ -9,8 +9,8 @@ export const TrustBadgesBar: React.FC = () => {
     {
       icon: <MapPin className="w-5 h-5 text-amber-400" />,
       title: 'Camp, Pune Flagship Atelier',
-      subtitle: 'Visit Kolsa Lane, MG Road for personal trials and foot measurement',
-      highlight: 'KOLSA LANE, CAMP',
+      subtitle: 'Visit our Camp, Pune salon for personal trials and foot measurement',
+      highlight: 'CAMP, PUNE',
       link: '#flagship-atelier'
     },
     {

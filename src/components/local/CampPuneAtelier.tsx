@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTheme } from '../../context/ThemeContext';
-import { MapPin, Phone, Clock, Navigation, MessageSquare } from 'lucide-react';
+import { Phone, Clock, Navigation, MessageSquare } from 'lucide-react';
 
 export const CampPuneAtelier: React.FC = () => {
   const { isDark } = useTheme();
@@ -42,28 +42,8 @@ export const CampPuneAtelier: React.FC = () => {
                 <p itemProp="description" className={`text-xs sm:text-sm mt-1.5 ${
                   isDark ? 'text-zinc-400 font-light' : 'text-zinc-600'
                 }`}>
-                  Visit our boutique off MG Road for in-person trials, custom sizing, and footwear care.
+                  Visit us in Camp, Pune for in-person trials, custom sizing, and footwear care.
                 </p>
-              </div>
-
-              {/* Address Card */}
-              <div
-                itemProp="address"
-                itemScope
-                itemType="https://schema.org/PostalAddress"
-                className={`p-4 rounded-2xl border flex items-start gap-3 ${
-                  isDark ? 'bg-black/40 border-white/5' : 'bg-zinc-50 border-zinc-200'
-                }`}
-              >
-                <MapPin className={`w-5 h-5 flex-shrink-0 mt-0.5 ${isDark ? 'text-amber-400' : 'text-red-600'}`} />
-                <div className="text-sm leading-snug">
-                  <span itemProp="streetAddress" className={`font-semibold block ${isDark ? 'text-white' : 'text-zinc-950'}`}>
-                    387, Kolsa Gali (Kolsa Lane), MG Road, Camp
-                  </span>
-                  <span className={isDark ? 'text-zinc-400 text-xs' : 'text-zinc-600 text-xs'}>
-                    <span itemProp="addressLocality">Pune</span>, <span itemProp="addressRegion">Maharashtra</span> — <span itemProp="postalCode">411001</span>, <span itemProp="addressCountry">India</span>
-                  </span>
-                </div>
               </div>
 
               {/* Hours & Contact Grid */}
@@ -108,7 +88,7 @@ export const CampPuneAtelier: React.FC = () => {
               {/* Action Buttons */}
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <a
-                  href="https://www.google.com/maps/search/?api=1&query=The+Shoe+Kicks+387+Kolsa+Gali+MG+Road+Camp+Pune"
+                  href="https://www.google.com/maps/search/?api=1&query=The+Shoe+Kicks+Camp+Pune"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`px-5 py-2.5 rounded-xl font-semibold text-xs uppercase tracking-wider transition-all flex items-center gap-2 ${
@@ -150,13 +130,13 @@ export const CampPuneAtelier: React.FC = () => {
               <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-black/60 border border-white/10 group shadow-lg">
                 <img
                   src="/images/editorial/luxury-storefront.webp"
-                  alt="The Shoe Kicks Storefront at Kolsa Lane, Camp, Pune"
+                  alt="The Shoe Kicks Storefront in Camp, Pune"
                   className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                 <div className="absolute bottom-3 inset-x-3 flex items-center justify-between px-3 py-2 rounded-xl backdrop-blur-md bg-black/75 border border-white/15">
-                  <span className="text-xs font-medium text-white">Kolsa Lane, Camp, Pune</span>
+                  <span className="text-xs font-medium text-white">Camp, Pune</span>
                   <span className="text-[10px] font-mono text-emerald-400 font-bold">
                     9 AM – 10 PM
                   </span>

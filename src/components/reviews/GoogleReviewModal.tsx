@@ -36,9 +36,9 @@ export const GoogleReviewModal: React.FC<GoogleReviewModalProps> = ({
   const [copiedNotice, setCopiedNotice] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  // Official Google Maps location for The Shoe Kicks at Camp, Pune
+  // Official Google Maps location for The Shoe Kicks
   const GOOGLE_MAPS_LOCATION_URL =
-    'https://www.google.com/maps/search/?api=1&query=The+Shoe+Kicks+387+Kolsa+Gali+MG+Road+Camp+Pune';
+    'https://www.google.com/maps/search/?api=1&query=The+Shoe+Kicks+Camp+Pune';
 
   const ratingDescriptions: Record<number, string> = {
     1: 'Poor · Not satisfied',
@@ -203,7 +203,7 @@ export const GoogleReviewModal: React.FC<GoogleReviewModalProps> = ({
               </h3>
               <p className="text-xs text-zinc-500 flex items-center gap-1 mt-0.5">
                 <MapPin className="w-3 h-3 text-red-500 flex-shrink-0" />
-                <span>387 Kolsa Lane, MG Road, Camp, Pune - 411001</span>
+                <span>Camp, Pune</span>
               </p>
             </div>
           </div>
@@ -342,7 +342,7 @@ export const GoogleReviewModal: React.FC<GoogleReviewModalProps> = ({
                   type="text"
                   value={headline}
                   onChange={e => setHeadline(e.target.value)}
-                  placeholder="e.g. Best footwear store on MG Road Camp Pune!"
+                  placeholder="e.g. Best footwear store in Camp, Pune!"
                   className={`w-full px-4 py-2.5 rounded-xl border text-sm transition-all focus:outline-none focus:ring-2 focus:ring-amber-400 ${
                     isDark
                       ? 'bg-black/50 border-white/15 text-white placeholder-zinc-500'

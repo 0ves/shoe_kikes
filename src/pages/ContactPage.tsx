@@ -11,9 +11,9 @@ export const ContactPage: React.FC = () => {
 
   useSeo({
     title: 'Contact & Atelier Concierge | The Shoe Kicks™ | Camp, Pune',
-    description: 'Connect with The Shoe Kicks atelier concierge at Kolsa Lane, MG Road, Camp, Pune. Inquire about bespoke Goodyear welt fittings, private salon appointments & nationwide shipping. Phone: +91 73500 51590.',
+    description: 'Connect with The Shoe Kicks atelier concierge in Camp, Pune. Inquire about bespoke Goodyear welt fittings, private salon appointments & nationwide shipping. Phone: +91 73500 51590.',
     canonical: 'https://theshoekicks.com/contact',
-    keywords: 'Contact The Shoe Kicks, shoe store Camp Pune, Kolsa Lane footwear, luxury shoe atelier Pune contact, bespoke shoe appointment Pune',
+    keywords: 'Contact The Shoe Kicks, shoe store Camp Pune, luxury shoe atelier Pune contact, bespoke shoe appointment Pune',
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'ContactPage',
@@ -29,10 +29,8 @@ export const ContactPage: React.FC = () => {
         priceRange: '₹₹₹₹',
         address: {
           '@type': 'PostalAddress',
-          streetAddress: 'Kolsa Lane, MG Road',
           addressLocality: 'Camp, Pune',
           addressRegion: 'Maharashtra',
-          postalCode: '411001',
           addressCountry: 'IN'
         },
         geo: {
@@ -74,7 +72,7 @@ export const ContactPage: React.FC = () => {
   const faqs = [
     {
       q: 'Where is The Shoe Kicks flagship atelier located in Pune?',
-      a: 'Our flagship bespoke footwear atelier and fitting salon is situated at Kolsa Lane, MG Road, Camp, Pune - 411001, Maharashtra, India. Visitors can experience personalized 3D foot measuring, hand-lasting demonstrations, and private fitting appointments. Direct phone: +91 73500 51590.'
+      a: 'Our flagship bespoke footwear atelier and fitting salon is situated in Camp, Pune, Maharashtra, India. Visitors can experience personalized 3D foot measuring, hand-lasting demonstrations, and private fitting appointments. Direct phone: +91 73500 51590.'
     },
     {
       q: 'Can I visit the store for an in-person bespoke fitting?',
@@ -161,11 +159,11 @@ export const ContactPage: React.FC = () => {
             </div>
             <h3 className="text-lg font-serif font-medium">Camp Flagship Salon</h3>
             <p className="text-xs text-zinc-400">
-              Kolsa Lane, MG Road, Camp,<br />
-              Pune - 411001, Maharashtra
+              Camp, Pune,<br />
+              Maharashtra, India
             </p>
             <a
-              href="https://www.google.com/maps/search/?api=1&query=The+Shoe+Kicks+387+Kolsa+Gali+MG+Road+Camp+Pune"
+              href="https://www.google.com/maps/search/?api=1&query=The+Shoe+Kicks+Camp+Pune"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-xs font-mono text-amber-400 hover:underline pt-2"
@@ -286,12 +284,12 @@ export const ContactPage: React.FC = () => {
             <div className="rounded-3xl overflow-hidden border border-white/10 bg-black aspect-[4/3] shadow-xl relative group">
               <img
                 src="/images/editorial/luxury-storefront.webp"
-                alt="The Shoe Kicks Kolsa Lane, Camp, Pune"
+                alt="The Shoe Kicks Camp, Pune"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-6 flex flex-col justify-end">
                 <span className="text-[10px] font-mono uppercase tracking-widest text-amber-400">Flagship Boutique</span>
-                <span className="text-base font-serif text-white font-medium">Kolsa Lane, MG Road, Camp, Pune</span>
+                <span className="text-base font-serif text-white font-medium">Camp, Pune</span>
                 <p className="text-[11px] text-zinc-300 mt-1">Valet parking assistance available on arrival.</p>
               </div>
             </div>

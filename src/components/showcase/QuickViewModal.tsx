@@ -298,7 +298,7 @@ const QuickViewModalDialog: React.FC<QuickViewModalDialogProps> = ({
                   </span>
                 </div>
                 <p className="text-xs text-zinc-200 font-medium">
-                  📍 Kolsa Lane, MG Road, Camp, Pune - 411001, Maharashtra
+                  📍 Camp, Pune, Maharashtra
                 </p>
                 <p className="text-[11px] text-zinc-400 leading-relaxed">
                   Experience in-person anatomical foot measuring, leather swatches, and private salon fitting.
@@ -312,7 +312,7 @@ const QuickViewModalDialog: React.FC<QuickViewModalDialogProps> = ({
                     <span>+91 73500 51590</span>
                   </a>
                   <a
-                    href="https://wa.me/917350051590?text=Hello%20The%20Shoe%20Kicks,%20I%20would%20like%20to%20reserve%20a%20fitting%20appointment%20for%20the%20Imperial%20collection%20at%20Kolsa%20Lane,%20Camp,%20Pune."
+                    href="https://wa.me/917350051590?text=Hello%20The%20Shoe%20Kicks,%20I%20would%20like%20to%20reserve%20a%20fitting%20appointment%20for%20the%20Imperial%20collection%20at%20Camp,%20Pune."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex-1 py-2 px-3 rounded-xl bg-emerald-600/90 hover:bg-emerald-600 text-white text-xs font-mono font-semibold flex items-center justify-center gap-1.5 transition-colors"
@@ -354,7 +354,7 @@ const QuickViewModalDialog: React.FC<QuickViewModalDialogProps> = ({
               </button>
 
               <div className="w-full py-1 text-center text-xs text-zinc-400">
-                Available online &amp; at <span className="text-[#d4af37] font-medium">Kolsa Lane, Camp, Pune Flagship</span>
+                Available online &amp; at <span className="text-[#d4af37] font-medium">Camp, Pune Flagship</span>
               </div>
             </div>
 
@@ -373,7 +373,7 @@ const QuickViewModalDialog: React.FC<QuickViewModalDialogProps> = ({
           name: '',
           email: 'concierge@theshoekicks.com',
           phone: '',
-          address: 'Kolsa Lane, Camp, Pune - 411001'
+          address: 'Camp, Pune, Maharashtra'
         }}
         onSuccess={() => {
           setIsRazorpayOpen(false);

@@ -7,7 +7,7 @@
 [![Vitest](https://img.shields.io/badge/Vitest-5.1-729b1b.svg)](https://vitest.dev/)
 [![License](https://img.shields.io/badge/License-Proprietary-gold.svg)]()
 
-> Official digital flagship and eCommerce platform for **The Shoe Kicks** (387 Kolsa Lane, Off MG Road, Camp, Pune - 411001, Maharashtra, India).
+> Official digital flagship and eCommerce platform for **The Shoe Kicks** (Camp, Pune, Maharashtra, India).
 
 ---
 
@@ -138,7 +138,7 @@ shoe_kikes/
 ## 📍 Flagship Atelier Details
 
 - **Store**: The Shoe Kicks Atelier & Footwear Boutique
-- **Address**: 387 Kolsa Lane (Kolsa Gali), Off MG Road, Camp, Pune - 411001, Maharashtra, India
+- **Location**: Camp, Pune, Maharashtra, India
 - **Hours**: Open All 7 Days: 9:00 AM – 10:00 PM IST
 - **Phone**: [+91 73500 51590](tel:+917350051590)
 - **Email**: [concierge@theshoekicks.com](mailto:concierge@theshoekicks.com)

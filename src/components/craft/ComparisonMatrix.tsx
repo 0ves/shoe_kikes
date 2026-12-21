@@ -44,7 +44,7 @@ export const ComparisonMatrix: React.FC = () => {
     },
     {
       feature: 'Fitting & Bespoke Trial',
-      shoekicks: 'Private In-Store Salon Fitting & Custom Lasting (Kolsa Lane, Camp, Pune)',
+      shoekicks: 'Private In-Store Salon Fitting & Custom Lasting (Camp, Pune)',
       competitor: 'Standard Mass Sizing with No Individual Lasting',
       winner: true
     }

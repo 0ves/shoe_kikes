@@ -64,7 +64,7 @@ export const StoryPage: React.FC = () => {
             <p className={`text-xs sm:text-sm font-light leading-relaxed ${
               isDark ? 'text-zinc-300' : 'text-zinc-700 font-normal'
             }`}>
-              For over a century, the historic lanes of Camp, Pune—flanked by MG Road and East Street—have been home to military officers, polo players, and refined patrons who valued precision bespoke tailoring and hand-stitched leather.
+              For over a century, the historic lanes of Camp, Pune have been home to military officers, polo players, and refined patrons who valued precision bespoke tailoring and hand-stitched leather.
             </p>
             <p className={`text-xs sm:text-sm font-light leading-relaxed ${
               isDark ? 'text-zinc-300' : 'text-zinc-700 font-normal'
@@ -87,7 +87,7 @@ export const StoryPage: React.FC = () => {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent p-6 flex flex-col justify-end">
                 <span className="text-[10px] font-mono uppercase tracking-widest text-amber-400">Atelier Flagship</span>
-                <span className="text-sm font-serif text-white">Kolsa Lane, MG Road, Camp, Pune - 411001</span>
+                <span className="text-sm font-serif text-white">Camp, Pune, Maharashtra</span>
               </div>
             </div>
           </div>
@@ -151,7 +151,7 @@ export const StoryPage: React.FC = () => {
           Meet the Cobbler in Person
         </h2>
         <p className="text-xs sm:text-sm text-zinc-400 max-w-lg mx-auto">
-          We invite you to visit our salon on Kolsa Lane, Camp, Pune. Enjoy an unhurried conversation, 3D foot digitization, and feel the weight of authentic boxcalf leather.
+          We invite you to visit our salon in Camp, Pune. Enjoy an unhurried conversation, 3D foot digitization, and feel the weight of authentic boxcalf leather.
         </p>
         <div className="pt-2 flex justify-center gap-3">
           <Link

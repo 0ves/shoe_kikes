@@ -136,7 +136,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
               </Link>
             ))}
 
-            {/* Direct Atelier Details */}
+            {/* Direct Concierge */}
             <div className="pt-2.5 border-t border-white/10 dark:border-white/10 space-y-1">
               <a
                 href="tel:+917350051590"
@@ -147,9 +147,6 @@ export const Navbar: React.FC<NavbarProps> = () => {
                 <Phone className="w-3.5 h-3.5" />
                 <span>Call Store: +91 73500 51590</span>
               </a>
-              <div className="text-[11px] text-zinc-400 font-mono">
-                📍 387 Kolsa Lane, MG Road, Camp, Pune - 411001
-              </div>
             </div>
           </div>
         )}

@@ -1,7 +1,7 @@
 /**
  * RAZORPAY PAYMENT GATEWAY SERVICE
  * Official Integration for The Shoe Kicks™
- * Flagship Atelier: Kolsa Lane, MG Road, Camp, Pune - 411001
+ * Flagship Atelier: Camp, Pune, Maharashtra
  * Concierge: +91 73500 51590
  */
 
@@ -137,7 +137,7 @@ export const launchRazorpayPayment = async (config: RazorpayCheckoutConfig): Pro
         contact: config.customer.phone
       },
       notes: {
-        address: config.customer.address || 'Kolsa Lane, Camp, Pune - 411001',
+        address: config.customer.address || 'Camp, Pune, Maharashtra',
         merchant: 'The Shoe Kicks Haute Atelier',
         atelierContact: '+91 73500 51590',
         ...config.notes

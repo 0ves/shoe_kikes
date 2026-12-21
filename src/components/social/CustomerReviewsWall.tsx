@@ -22,8 +22,8 @@ export const CustomerReviewsWall: React.FC = () => {
   const [isReviewModalOpen, setIsReviewModalOpen] = useState<boolean>(false);
   const [userNotification, setUserNotification] = useState<string | null>(null);
 
-  // Google Maps Direct Links for The Shoe Kicks at Kolsa Lane, Camp, Pune
-  const GOOGLE_MAPS_LOCATION_URL = 'https://www.google.com/maps/search/?api=1&query=The+Shoe+Kicks+387+Kolsa+Gali+MG+Road+Camp+Pune';
+  // Google Maps Direct Links for The Shoe Kicks
+  const GOOGLE_MAPS_LOCATION_URL = 'https://www.google.com/maps/search/?api=1&query=The+Shoe+Kicks+Camp+Pune';
 
   // Real Google Maps Local Guide & Customer Reviews (Nitish Rao review explicitly excluded)
   const initialReviews: GoogleReviewItem[] = [
@@ -34,8 +34,8 @@ export const CustomerReviewsWall: React.FC = () => {
       avatarColor: 'bg-emerald-600',
       rating: 5,
       date: '3 months ago',
-      highlight: 'Best shoe store on MG Road Camp',
-      comment: 'Found this shop in Kolsa Lane off MG Road. Huge collection of footwear ranging from formal oxfords to clean leather sneakers. The staff is polite, patient, and helped me find the exact UK size without any pushiness. With the store warranty and fair pricing, it is hands down the best place for shoes in Camp Pune.',
+      highlight: 'Best shoe store in Camp, Pune',
+      comment: 'Found this shop in Camp, Pune. Huge collection of footwear ranging from formal oxfords to clean leather sneakers. The staff is polite, patient, and helped me find the exact UK size without any pushiness. With the store warranty and fair pricing, it is hands down the best place for shoes in Camp Pune.',
       helpful: 48
     },
     {
@@ -57,7 +57,7 @@ export const CustomerReviewsWall: React.FC = () => {
       rating: 5,
       date: '8 months ago',
       highlight: 'Honest pricing and solid warranty',
-      comment: 'Really good experience at The Shoe Kicks. The store is easy to locate in Kolsa Galli near MG Road. The staff explains the leather care and warranty clearly. The shoes hold their shape really well even after months of daily commute. 5-star experience!',
+      comment: 'Really good experience at The Shoe Kicks. The store is easy to locate in Camp, Pune. The staff explains the leather care and warranty clearly. The shoes hold their shape really well even after months of daily commute. 5-star experience!',
       helpful: 29
     },
     {
@@ -154,7 +154,7 @@ export const CustomerReviewsWall: React.FC = () => {
               Rated <span className={isDark ? 'text-amber-400' : 'text-red-600'}>5.0 Stars</span> on Google
             </h2>
             <p className={`text-xs sm:text-sm mt-2 max-w-xl ${isDark ? 'text-zinc-400 font-light' : 'text-zinc-700 font-normal'}`}>
-              Genuine reviews from patrons and Google Local Guides who visited our store at 387 Kolsa Lane, MG Road, Camp, Pune.
+              Genuine reviews from patrons and Google Local Guides who visited The Shoe Kicks in Camp, Pune.
             </p>
           </div>
 
