@@ -5,7 +5,8 @@ export type ShoeCategory =
   | 'chelsea-boots' 
   | 'luxury-sneakers' 
   | 'limited-edition'
-  | 'shoe-care';
+  | 'shoe-care'
+  | 'socks';
 
 export interface ShoeColorway {
   name: string;

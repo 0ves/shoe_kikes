@@ -413,5 +413,165 @@ export const PRODUCTS: Product[] = [
     badge: 'BESTSELLER',
     inStock: true,
     featured: true
+  },
+  {
+    id: 'sk-socks-antisocial-white',
+    serialNumber: 'TRENDING / SOCKS 01',
+    name: 'AntiSocial Ribbed Crew Socks (White)',
+    tagline: 'Heavyweight Combed Cotton Streetwear Crew Socks',
+    category: 'socks',
+    price: 3.58,
+    compareAtPrice: 5.98,
+    rating: 4.96,
+    reviewsCount: 128,
+    description: 'Crisp white heavyweight combed cotton ribbed crew socks featuring woven jacquard typography, cushioned terry footbed, and seamless toe closure (Mens EU 41–47).',
+    craftDetails: {
+      upper: '85% Combed Cotton, 12% Polyamide, 3% Elastane',
+      lining: 'Cushioned Breathable Terry Footbed',
+      sole: 'Reinforced Heel & Arch Compression Band',
+      construction: '200-Needle Seamless Knit',
+      origin: 'Curated by The Shoe Kicks, Camp, Pune',
+      craftHours: 1
+    },
+    features: [
+      'Free size Mens EU 41–47 (UK 7–12) precision stretch fit',
+      'Plush combed cotton knit prevents heel slip inside sneakers',
+      'Jacquard woven graphic retains crisp detail wash after wash'
+    ],
+    colors: [
+      { name: 'Optic White / Black', hex: '#f4f4f5', material: 'Combed Cotton', finish: 'Ribbed Knit' }
+    ],
+    sizes: [41, 42, 43, 44, 45, 46, 47],
+    widths: ['Standard (D)'],
+    images: {
+      hero: '/images/socks/socks-antisocial-white.webp',
+      profile: '/images/socks/socks-antisocial-white.webp',
+      top: '/images/socks/socks-antisocial-white.webp',
+      sole: '/images/socks/socks-antisocial-white.webp',
+      detail: '/images/socks/socks-antisocial-white.webp'
+    },
+    badge: 'BESTSELLER',
+    inStock: true,
+    featured: true
+  },
+  {
+    id: 'sk-socks-cactus-blue',
+    serialNumber: 'TRENDING / SOCKS 02',
+    name: 'Cactus Cross Speckled Crew Socks (Blue)',
+    tagline: 'Sky Blue & Paint-Splatter Black Crew Socks',
+    category: 'socks',
+    price: 3.58,
+    compareAtPrice: 5.98,
+    rating: 4.97,
+    reviewsCount: 114,
+    description: 'Street-ready sky blue ribbed shaft paired with crimson cuff trim, woven red cross emblem, and paint-speckled obsidian sole knit (Mens EU 41–47).',
+    craftDetails: {
+      upper: '85% Combed Cotton, 12% Polyamide, 3% Elastane',
+      lining: 'Cushioned Breathable Terry Footbed',
+      sole: 'Speckled Reinforced Heel & Toe',
+      construction: '200-Needle Seamless Knit',
+      origin: 'Curated by The Shoe Kicks, Camp, Pune',
+      craftHours: 1
+    },
+    features: [
+      'Free size Mens EU 41–47 (UK 7–12)',
+      'Contrast crimson ribbed cuff and speckled black foot',
+      'High-density arch support for all-day sneaker comfort'
+    ],
+    colors: [
+      { name: 'Sky Blue / Black', hex: '#3b82f6', material: 'Combed Cotton', finish: 'Speckled Knit' }
+    ],
+    sizes: [41, 42, 43, 44, 45, 46, 47],
+    widths: ['Standard (D)'],
+    images: {
+      hero: '/images/socks/socks-cactus-blue.webp',
+      profile: '/images/socks/socks-cactus-blue.webp',
+      top: '/images/socks/socks-cactus-blue.webp',
+      sole: '/images/socks/socks-cactus-blue.webp',
+      detail: '/images/socks/socks-cactus-blue.webp'
+    },
+    badge: 'NEW ATELIER',
+    inStock: true,
+    featured: true
+  },
+  {
+    id: 'sk-socks-drew-yellow',
+    serialNumber: 'TRENDING / SOCKS 03',
+    name: 'Drew Smiley Ribbed Crew Socks (Mustard)',
+    tagline: 'Mustard Gold Dual-Stripe Streetwear Crew Socks',
+    category: 'socks',
+    price: 3.58,
+    compareAtPrice: 5.98,
+    rating: 4.98,
+    reviewsCount: 146,
+    description: 'Signature golden mustard ribbed crew socks finished with dual varsity cuff stripes and knit smiley emblem (Mens EU 41–47).',
+    craftDetails: {
+      upper: '85% Combed Cotton, 12% Polyamide, 3% Elastane',
+      lining: 'Cushioned Breathable Terry Footbed',
+      sole: 'Reinforced Heel & Arch Compression Band',
+      construction: '200-Needle Seamless Knit',
+      origin: 'Curated by The Shoe Kicks, Camp, Pune',
+      craftHours: 1
+    },
+    features: [
+      'Free size Mens EU 41–47 (UK 7–12)',
+      'Dual varsity black cuff stripes',
+      'Plush combed cotton for zero sneaker friction'
+    ],
+    colors: [
+      { name: 'Mustard Gold / Black', hex: '#eab308', material: 'Combed Cotton', finish: 'Varsity Rib' }
+    ],
+    sizes: [41, 42, 43, 44, 45, 46, 47],
+    widths: ['Standard (D)'],
+    images: {
+      hero: '/images/socks/socks-drew-yellow.webp',
+      profile: '/images/socks/socks-drew-yellow.webp',
+      top: '/images/socks/socks-drew-yellow.webp',
+      sole: '/images/socks/socks-drew-yellow.webp',
+      detail: '/images/socks/socks-drew-yellow.webp'
+    },
+    badge: 'BESTSELLER',
+    inStock: true,
+    featured: true
+  },
+  {
+    id: 'sk-socks-cactus-pink',
+    serialNumber: 'TRENDING / SOCKS 04',
+    name: 'Cactus Oval Streetwear Crew Socks (Rose)',
+    tagline: 'Dusty Rose Dual-Graphic Ribbed Crew Socks',
+    category: 'socks',
+    price: 3.58,
+    compareAtPrice: 5.98,
+    rating: 4.95,
+    reviewsCount: 92,
+    description: 'Warm dusty-rose combed cotton crew socks featuring asymmetrical dual jacquard knit motifs and ribbed arch support (Mens EU 41–47).',
+    craftDetails: {
+      upper: '85% Combed Cotton, 12% Polyamide, 3% Elastane',
+      lining: 'Cushioned Breathable Terry Footbed',
+      sole: 'Reinforced Heel & Arch Compression Band',
+      construction: '200-Needle Seamless Knit',
+      origin: 'Curated by The Shoe Kicks, Camp, Pune',
+      craftHours: 1
+    },
+    features: [
+      'Free size Mens EU 41–47 (UK 7–12)',
+      'Asymmetric left/right jacquard street art weave',
+      'Breathable arch-rib compression fit'
+    ],
+    colors: [
+      { name: 'Dusty Rose', hex: '#c08488', material: 'Combed Cotton', finish: 'Ribbed Knit' }
+    ],
+    sizes: [41, 42, 43, 44, 45, 46, 47],
+    widths: ['Standard (D)'],
+    images: {
+      hero: '/images/socks/socks-cactus-pink.webp',
+      profile: '/images/socks/socks-cactus-pink.webp',
+      top: '/images/socks/socks-cactus-pink.webp',
+      sole: '/images/socks/socks-cactus-pink.webp',
+      detail: '/images/socks/socks-cactus-pink.webp'
+    },
+    badge: 'NEW ATELIER',
+    inStock: true,
+    featured: true
   }
 ];

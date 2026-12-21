@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { useCart } from '../../context/CartContext';
 import { useWishlist } from '../../context/WishlistContext';
 import { useTheme } from '../../context/ThemeContext';
-import { ShoppingBag, Heart, Menu, X, Sun, Moon, Phone } from 'lucide-react';
+import { Heart, Menu, X, Phone } from 'lucide-react';
 import { BrandLogo } from '../brand/BrandLogo';
 
 interface NavbarProps {
@@ -12,9 +11,8 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = () => {
   const location = useLocation();
-  const { totalCount, openCart } = useCart();
   const { wishlistCount, openWishlist } = useWishlist();
-  const { toggleTheme, isDark } = useTheme();
+  const { isDark } = useTheme();
 
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -103,39 +101,11 @@ export const Navbar: React.FC<NavbarProps> = () => {
                 </span>
               )}
             </button>
-
-            {/* Shopping Bag Trigger */}
-            <button
-              onClick={openCart}
-              aria-label="Shopping Bag"
-              className="relative px-3.5 py-2 rounded-xl bg-gold-gradient font-semibold text-xs flex items-center gap-2 hover:opacity-95 active:scale-95 transition-all shadow-md"
-            >
-              <ShoppingBag className="w-4 h-4" />
-              <span className="font-mono text-xs">{totalCount}</span>
-            </button>
-
-            {/* Theme Toggle (Sun / Moon) */}
-            <button
-              onClick={toggleTheme}
-              className={`p-2 rounded-xl border transition-colors flex items-center justify-center ${
-                isDark
-                  ? 'bg-white/5 hover:bg-white/10 border-white/10 text-zinc-300 hover:text-white'
-                  : 'bg-zinc-100 hover:bg-zinc-200 border-zinc-200 text-zinc-800'
-              }`}
-              title={`Switch to ${isDark ? 'Light' : 'Dark'} Mode`}
-              aria-label="Toggle Theme"
-            >
-              {isDark ? (
-                <Sun className="w-4 h-4 text-amber-300 hover:rotate-45 transition-transform" />
-              ) : (
-                <Moon className="w-4 h-4 text-zinc-800 hover:-rotate-12 transition-transform" />
-              )}
-            </button>
           </div>
 
         </div>
 
-        {/* MOBILE VIEW NAVBAR (Streamlined: Left Hamburger + Center Logo + Right Theme & Bag) */}
+        {/* MOBILE VIEW NAVBAR (Left Hamburger + Center Logo + Right Wishlist) */}
         <div className="md:hidden flex items-center justify-between w-full">
           
           {/* Left: Hamburger menu */}
@@ -158,7 +128,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
             <BrandLogo size="xs" layout="horizontal" showSublabel={false} />
           </Link>
 
-          {/* Right: Wishlist, Theme Toggle & Bag */}
+          {/* Right: Wishlist */}
           <div className="flex items-center gap-1.5 flex-1 justify-end">
             <button
               onClick={openWishlist}
@@ -176,32 +146,6 @@ export const Navbar: React.FC<NavbarProps> = () => {
                   isDark ? 'bg-[#d4af37] text-black' : 'bg-red-600 text-white'
                 }`}>
                   {wishlistCount}
-                </span>
-              )}
-            </button>
-
-            <button
-              onClick={toggleTheme}
-              className={`p-2 rounded-xl border transition-colors ${
-                isDark
-                  ? 'bg-white/5 text-amber-300 border-white/10'
-                  : 'bg-zinc-100 text-zinc-800 border-zinc-200'
-              }`}
-              title="Toggle Theme"
-              aria-label="Toggle Theme"
-            >
-              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </button>
-
-            <button
-              onClick={openCart}
-              className="relative p-2 rounded-xl bg-gold-gradient font-semibold text-xs flex items-center justify-center shadow-md"
-              aria-label="Shopping Bag"
-            >
-              <ShoppingBag className="w-4 h-4" />
-              {totalCount > 0 && (
-                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-black text-white text-[9px] font-bold flex items-center justify-center">
-                  {totalCount}
                 </span>
               )}
             </button>

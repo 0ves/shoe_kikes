@@ -60,7 +60,8 @@ export const PerfumeLuxuryGrid: React.FC<PerfumeLuxuryGridProps> = ({
     { id: 'loafers', label: 'Loafers' },
     { id: 'chelsea-boots', label: 'Chelsea Boots' },
     { id: 'luxury-sneakers', label: 'Sneakers' },
-    { id: 'shoe-care', label: 'Shoe Care' }
+    { id: 'shoe-care', label: 'Shoe Care' },
+    { id: 'socks', label: 'Socks' }
   ];
 
   return (
@@ -133,11 +134,15 @@ export const PerfumeLuxuryGrid: React.FC<PerfumeLuxuryGridProps> = ({
                   </button>
                 </div>
 
-                <div className="my-4 relative aspect-[4/3] rounded-xl overflow-hidden bg-[#0a0a0d] flex items-center justify-center p-3">
+                <div className={`my-4 relative aspect-[4/3] rounded-xl overflow-hidden flex items-center justify-center p-3 ${
+                  product.category === 'socks' ? 'bg-[#f4f4f6]' : 'bg-[#0a0a0d]'
+                }`}>
                   <img
                     src={product.images.hero}
                     alt={product.name}
-                    className="w-full h-full object-contain filter drop-shadow-[0_12px_18px_rgba(0,0,0,0.8)] transition-transform duration-500 ease-out group-hover:scale-105"
+                    className={`w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-105 ${
+                      product.category === 'socks' ? '' : 'filter drop-shadow-[0_12px_18px_rgba(0,0,0,0.8)]'
+                    }`}
                     loading="lazy"
                     decoding="async"
                   />

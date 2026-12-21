@@ -56,5 +56,13 @@ export const CATEGORIES: CategoryItem[] = [
     count: 1,
     iconName: 'Sparkles',
     description: 'Professional self-foaming deep cleaner, horsehair brushes, and artisanal care solutions for leather, suede, and luxury sneakers.'
+  },
+  {
+    id: 'socks',
+    name: 'Trending Crew Socks',
+    shortName: 'Streetwear Socks',
+    count: 4,
+    iconName: 'Sparkles',
+    description: 'Heavyweight combed cotton ribbed streetwear crew socks engineered for all-day sneaker comfort (EU 41–47).'
   }
 ];
