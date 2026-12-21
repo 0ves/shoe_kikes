@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { useWishlist } from '../../context/WishlistContext';
 import { useTheme } from '../../context/ThemeContext';
-import { Heart, Menu, X, Phone } from 'lucide-react';
+import { Menu, X, Phone } from 'lucide-react';
 import { BrandLogo } from '../brand/BrandLogo';
 
 interface NavbarProps {
@@ -11,7 +10,6 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = () => {
   const location = useLocation();
-  const { wishlistCount, openWishlist } = useWishlist();
   const { isDark } = useTheme();
 
   const [isScrolled, setIsScrolled] = useState(false);
@@ -80,32 +78,12 @@ export const Navbar: React.FC<NavbarProps> = () => {
             })}
           </nav>
 
-          {/* 3. Right: Streamlined Utility Controls */}
-          <div className="flex items-center gap-2">
-            {/* Wishlist Trigger */}
-            <button
-              onClick={openWishlist}
-              aria-label="Wishlist"
-              className={`relative p-2 rounded-xl border transition-colors ${
-                isDark
-                  ? 'bg-white/5 hover:bg-white/10 text-zinc-300 hover:text-white border-white/10'
-                  : 'bg-zinc-100 hover:bg-zinc-200 text-zinc-800 border-zinc-200'
-              }`}
-            >
-              <Heart className="w-4 h-4" />
-              {wishlistCount > 0 && (
-                <span className={`absolute -top-1 -right-1 w-4 h-4 rounded-full text-[9px] font-bold flex items-center justify-center ${
-                  isDark ? 'bg-[#d4af37] text-black' : 'bg-red-600 text-white'
-                }`}>
-                  {wishlistCount}
-                </span>
-              )}
-            </button>
-          </div>
+          {/* Right spacer for clean balance */}
+          <div className="w-8" />
 
         </div>
 
-        {/* MOBILE VIEW NAVBAR (Left Hamburger + Center Logo + Right Wishlist) */}
+        {/* MOBILE VIEW NAVBAR (Left Hamburger + Center Logo) */}
         <div className="md:hidden flex items-center justify-between w-full">
           
           {/* Left: Hamburger menu */}
@@ -128,28 +106,8 @@ export const Navbar: React.FC<NavbarProps> = () => {
             <BrandLogo size="xs" layout="horizontal" showSublabel={false} />
           </Link>
 
-          {/* Right: Wishlist */}
-          <div className="flex items-center gap-1.5 flex-1 justify-end">
-            <button
-              onClick={openWishlist}
-              className={`relative p-2 rounded-xl border transition-colors ${
-                isDark
-                  ? 'bg-white/5 text-zinc-300 hover:text-white border-white/10'
-                  : 'bg-zinc-100 text-zinc-800 border-zinc-200'
-              }`}
-              title="Wishlist"
-              aria-label="Wishlist"
-            >
-              <Heart className="w-4 h-4" />
-              {wishlistCount > 0 && (
-                <span className={`absolute -top-1 -right-1 w-4 h-4 rounded-full text-[9px] font-bold flex items-center justify-center ${
-                  isDark ? 'bg-[#d4af37] text-black' : 'bg-red-600 text-white'
-                }`}>
-                  {wishlistCount}
-                </span>
-              )}
-            </button>
-          </div>
+          {/* Right Spacer to keep logo centered */}
+          <div className="flex-1" />
 
         </div>
 
