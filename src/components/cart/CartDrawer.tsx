@@ -100,7 +100,8 @@ export const CartDrawer: React.FC = () => {
     setFormData({ name: '', phone: '', requests: '' });
   };
 
-  const shippingRemaining = Math.max(0, 500 - subtotalUSD);
+  const vipThresholdUSD = 47.9; // ₹4,000 INR
+  const shippingRemaining = Math.max(0, vipThresholdUSD - subtotalUSD);
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden">
@@ -192,12 +193,12 @@ export const CartDrawer: React.FC = () => {
                   <div>
                     <div className="flex justify-between text-zinc-400 mb-1">
                       <span>Add <strong className="text-amber-400">{formatPrice(shippingRemaining)}</strong> for Private Atelier Fitting & Cedar Trees</span>
-                      <span className="font-mono text-zinc-400 font-bold">{Math.round((subtotalUSD / 500) * 100)}%</span>
+                      <span className="font-mono text-zinc-400 font-bold">{Math.round((subtotalUSD / vipThresholdUSD) * 100)}%</span>
                     </div>
                     <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
                       <div
                         className="h-full bg-gold-gradient transition-all duration-500"
-                        style={{ width: `${Math.min(100, (subtotalUSD / 500) * 100)}%` }}
+                        style={{ width: `${Math.min(100, (subtotalUSD / vipThresholdUSD) * 100)}%` }}
                       />
                     </div>
                   </div>

@@ -72,7 +72,7 @@ const ProductDetailView: React.FC<ProductDetailViewProps> = ({
         '@type': 'Offer',
         url: `https://theshoekicks.com/product/${product.id}`,
         priceCurrency: 'INR',
-        price: product.price,
+        price: Math.round(product.price * 83.5),
         availability: product.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
         itemCondition: 'https://schema.org/NewCondition',
         seller: {

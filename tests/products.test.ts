@@ -52,4 +52,16 @@ describe('Products Catalog & Data Integrity', () => {
       expect(categoryIds).toContain(p.category);
     }
   });
+
+  it('prices all shoes and boots between ₹4,000 and ₹10,000 INR', () => {
+    const footwearCategories = new Set(['oxfords', 'chelsea-boots', 'loafers', 'luxury-sneakers']);
+    const footwear = PRODUCTS.filter(p => footwearCategories.has(p.category));
+    expect(footwear.length).toBeGreaterThan(0);
+
+    for (const shoe of footwear) {
+      const priceINR = Math.round(shoe.price * 83.5);
+      expect(priceINR).toBeGreaterThanOrEqual(4000);
+      expect(priceINR).toBeLessThanOrEqual(10000);
+    }
+  });
 });

@@ -89,7 +89,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const totalCount = items.reduce((sum, item) => sum + item.quantity, 0);
   const subtotalUSD = items.reduce((sum, item) => sum + (item.product.price * item.quantity), 0);
   const discountUSD = subtotalUSD * (discountPercent / 100);
-  const shippingUSD = subtotalUSD === 0 || subtotalUSD >= 500 ? 0 : 45;
+  const shippingUSD = 0;
   const taxableBase = Math.max(0, subtotalUSD - discountUSD);
   const taxUSD = taxableBase * 0.08;
   const totalUSD = taxableBase + shippingUSD + taxUSD;
