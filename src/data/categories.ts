@@ -5,7 +5,7 @@ export const CATEGORIES: CategoryItem[] = [
     id: 'all',
     name: 'All Masterpieces',
     shortName: 'Full Atelier',
-    count: 16,
+    count: 17,
     iconName: 'Crown',
     description: 'The entire Shoe Kicks reserve collection of bespoke and ready-to-wear luxury footwear.'
   },
@@ -52,10 +52,10 @@ export const CATEGORIES: CategoryItem[] = [
   {
     id: 'shoe-care',
     name: 'Atelier Shoe Care',
-    shortName: 'Foam & Cleaners',
-    count: 1,
+    shortName: 'Care & Insoles',
+    count: 2,
     iconName: 'Sparkles',
-    description: 'Professional self-foaming deep cleaner, horsehair brushes, and artisanal care solutions for leather, suede, and luxury sneakers.'
+    description: 'Professional self-foaming deep cleaner, orthopedic doctor padding insoles, and artisanal care essentials.'
   },
   {
     id: 'socks',

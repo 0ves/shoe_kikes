@@ -32,7 +32,7 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({
 
   const categoryTitles: Record<string, string> = {
     all: 'Complete Footwear Masterpiece Collection',
-    'shoe-care': 'Atelier Foaming Shoe Cleaner (150ml)',
+    'shoe-care': 'Atelier Shoe Care & Doctor Insoles',
     socks: 'Trending Ribbed Crew Socks',
     oxfords: 'Hand-Welted Goodyear Oxfords',
     loafers: 'Sculpted Milanese Horsebit Loafers',

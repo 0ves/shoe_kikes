@@ -213,6 +213,18 @@
       <image:geo_location>Camp, Pune, India</image:geo_location>
     </image:image>
   </url>
+  <url>
+    <loc>https://theshoekicks.com/product/sk-insole-01</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://theshoekicks.com/images/cleaner/doctor-insole-hero.webp</image:loc>
+      <image:title>The Shoe Kicks Doctor Padding Insole — Orthopedic Arch Support</image:title>
+      <image:caption>Ergonomic doctor padding insole with contoured arch support and ribbed EVA base.</image:caption>
+      <image:geo_location>Camp, Pune, India</image:geo_location>
+    </image:image>
+  </url>
 
   <!-- 8. SEO Editorial Guides & Blog Pages -->
   <url>

@@ -553,6 +553,52 @@ export const PRODUCTS: Product[] = [
     featured: true
   },
   {
+    id: 'sk-insole-01',
+    serialNumber: 'CARE NO. 02 / ORTHO INSOLE',
+    name: 'The Shoe Kicks Doctor Padding Insole',
+    tagline: 'Orthopedic Arch-Support & Shock-Absorbing Memory Insole',
+    category: 'shoe-care',
+    price: 4.79,
+    compareAtPrice: 7.17,
+    rating: 4.98,
+    reviewsCount: 184,
+    description: 'Ergonomic orthopedic doctor padding insole engineered by The Shoe Kicks for 14-hour all-day walking comfort. Features a contoured U-shaped heel cradle, raised medial arch cushion, breathable anti-slip forefoot flex grooves, and a high-density ribbed EVA shock-absorbing base.',
+    notes: {
+      head: 'Breathable Charcoal Micro-Fabric Top Cloth',
+      heart: 'Contoured Medial Arch & Heel Cup Cushion',
+      base: 'Anti-Slip Ribbed High-Density EVA Shock Base'
+    },
+    craftDetails: {
+      upper: 'Sweat-Wicking Charcoal Jersey Top-Layer with Branded Heel Print',
+      lining: 'Orthopedic Dual-Density Foam Arch Support Pad',
+      sole: 'Ribbed White Anti-Slip Shock-Absorbing EVA Underside',
+      construction: 'Precision Molded Anatomical Footbed',
+      origin: 'Engineered for The Shoe Kicks Atelier, Camp, Pune',
+      craftHours: 2
+    },
+    features: [
+      'Deep anatomical heel cup stabilizes posture and reduces heel strike impact',
+      'Raised medial arch pad relieves flat-foot strain and long-standing fatigue',
+      'Forefoot ventilation ribs prevent moisture build-up inside boots, oxfords, or sneakers',
+      'Trim-to-fit / exact UK/US sizing compatibility across formal and casual footwear'
+    ],
+    colors: [
+      { name: 'Obsidian Charcoal / White Base', hex: '#141418', material: 'Ortho Dual-Density EVA', finish: 'Contoured Matte' }
+    ],
+    sizes: [6, 7, 8, 9, 10, 11, 12],
+    widths: ['Standard (D)', 'Wide (EE)'],
+    images: {
+      hero: '/images/cleaner/doctor-insole-hero.webp',
+      profile: '/images/cleaner/doctor-insole-dual.webp',
+      top: '/images/cleaner/doctor-insole-hero.webp',
+      sole: '/images/cleaner/doctor-insole-dual.webp',
+      detail: '/images/cleaner/doctor-insole-dual.webp'
+    },
+    badge: 'BESTSELLER',
+    inStock: true,
+    featured: true
+  },
+  {
     id: 'sk-socks-antisocial-white',
     serialNumber: 'TRENDING / SOCKS 01',
     name: 'AntiSocial Ribbed Crew Socks (White)',
