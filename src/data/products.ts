@@ -237,6 +237,52 @@ export const PRODUCTS: Product[] = [
     featured: true
   },
   {
+    id: 'sk-zipboot-02',
+    serialNumber: 'NO. 04B / SIDE-ZIP BOOT',
+    name: 'The Slate Ash Suede Side-Zip Boot',
+    tagline: 'Stone Grey Suede with Gunmetal Side Zipper',
+    category: 'chelsea-boots',
+    price: 101.78,
+    compareAtPrice: 125.74,
+    rating: 4.98,
+    reviewsCount: 54,
+    description: 'Architectural ankle boot crafted from velvety slate-ash Italian reverse suede. Paired with a dark gunmetal lateral zipper, tonal grey suede pull tab, rich cognac calfskin lining, and stitched leather welt sole.',
+    notes: {
+      head: 'Velvet Slate-Ash Reverse Suede',
+      heart: 'Cognac Calfskin Glove Lining & Memory Footbed',
+      base: 'Gunmetal Lateral Zipper & Welted Leather Sole'
+    },
+    craftDetails: {
+      upper: 'Full-Nap Slate Ash Italian Suede',
+      lining: 'Cognac Vegetable-Tanned Calfskin Lining',
+      sole: 'Blake-Rapid Stitched Leather Sole with Stacked Heel',
+      construction: 'Stitched Leather Welt with Gunmetal Side-Zip',
+      origin: 'Curated for The Shoe Kicks Atelier, Camp, Pune',
+      craftHours: 32
+    },
+    features: [
+      'Smooth dark gunmetal lateral zipper with interior leather storm flap',
+      'Refined almond toe silhouette built for monochrome tailoring or dark denim',
+      'Supple cognac calfskin lining with cushioned arch support bed',
+      'Maintained effortlessly with The Shoe Kicks 150ml Foaming Shoe Cleaner'
+    ],
+    colors: [
+      { name: 'Slate Ash Suede', hex: '#717378', material: 'Reverse Velvet Suede', finish: 'Brushed Matte' }
+    ],
+    sizes: [7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 12],
+    widths: ['Standard (D)', 'Wide (EE)'],
+    images: {
+      hero: '/images/shoes/slate-suede-zip-boot-studio.webp',
+      profile: '/images/shoes/slate-suede-zip-boot-editorial.webp',
+      top: '/images/shoes/slate-suede-zip-boot-studio.webp',
+      sole: '/images/shoes/slate-suede-zip-boot-keyfob.webp',
+      detail: '/images/shoes/slate-suede-zip-boot-editorial.webp'
+    },
+    badge: 'NEW ATELIER',
+    inStock: true,
+    featured: true
+  },
+  {
     id: 'sk-chelsea-02',
     serialNumber: 'NO. 04 / SUEDE',
     name: 'The Tuscan Suede Chelsea',
