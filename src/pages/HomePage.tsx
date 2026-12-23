@@ -50,7 +50,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
       {/* Below-the-fold sections lazy-loaded for minimal initial JS & faster first paint */}
       <Suspense fallback={<div className="min-h-screen" />}>
-        {/* 2. Flagship Product: Foaming Shoe Cleaner (150ml) & Razorpay Checkout */}
+        {/* 2. Flagship Product: Foaming Shoe Cleaner (150ml) */}
         <ShoeCleanerShowcase onOpenQuickView={onOpenQuickView} />
 
         {/* 3. Footwear Collection Grid */}

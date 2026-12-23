@@ -9,10 +9,8 @@ import { useTheme } from '../context/ThemeContext';
 import { 
   Star, Heart, ShoppingBag, ShieldCheck, Check, Ruler, 
   Phone, MessageSquare, ArrowLeft, ArrowRight, Sparkles, 
-  ChevronDown, ChevronUp, Clock, CreditCard 
+  ChevronDown, ChevronUp, Clock 
 } from 'lucide-react';
-import { RazorpayModal } from '../components/checkout/RazorpayModal';
-import type { RazorpaySuccessResponse } from '../services/razorpay';
 
 interface ProductDetailPageProps {
   products: Product[];
@@ -40,8 +38,6 @@ const ProductDetailView: React.FC<ProductDetailViewProps> = ({
   const [activeImageKey, setActiveImageKey] = useState<keyof typeof product.images>('hero');
   const [addedToast, setAddedToast] = useState(false);
   const [openAccordion, setOpenAccordion] = useState<string | null>('welting');
-  const [isRazorpayDirectOpen, setIsRazorpayDirectOpen] = useState(false);
-  const [razorpayDirectSuccess, setRazorpayDirectSuccess] = useState<RazorpaySuccessResponse | null>(null);
 
   const isLiked = isInWishlist(product.id);
 
@@ -404,15 +400,6 @@ const ProductDetailView: React.FC<ProductDetailViewProps> = ({
 
             {/* Action Buttons */}
             <div className="pt-2 space-y-3">
-              {/* Instant Razorpay Buy Button */}
-              <button
-                onClick={() => setIsRazorpayDirectOpen(true)}
-                className="w-full py-4 rounded-2xl bg-gradient-to-r from-[#0284c7] via-[#0369a1] to-[#0c2340] hover:from-[#0369a1] hover:to-[#08182b] text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-lg shadow-sky-900/40 flex items-center justify-center gap-2 active:scale-[0.98]"
-              >
-                <CreditCard className="w-4 h-4 text-sky-200" />
-                <span>Instant Buy with Razorpay • ₹{Math.round(product.price * 83.5).toLocaleString('en-IN')}</span>
-              </button>
-
               <button
                 onClick={handleAddToCart}
                 className="w-full py-3.5 rounded-2xl bg-gold-gradient text-black font-semibold text-xs sm:text-sm uppercase tracking-widest hover:opacity-95 active:scale-[0.98] transition-all shadow-[0_0_25px_rgba(212,175,55,0.3)] flex items-center justify-center gap-2"
@@ -429,21 +416,6 @@ const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                   </>
                 )}
               </button>
-
-              {razorpayDirectSuccess && (
-                <div className="p-3.5 rounded-2xl bg-sky-950/50 border border-sky-400 text-left space-y-1 animate-in zoom-in-95">
-                  <div className="flex items-center gap-1.5 text-sky-400 text-xs font-mono font-bold">
-                    <Check className="w-4 h-4 text-emerald-400" />
-                    <span>Razorpay Payment Verified!</span>
-                  </div>
-                  <div className="text-[11px] font-mono text-zinc-300">
-                    Payment ID: <strong className="text-white">{razorpayDirectSuccess.razorpay_payment_id}</strong>
-                  </div>
-                  <div className="text-[10px] font-mono text-zinc-400">
-                    Order logged at The Shoe Kicks Camp Pune atelier. Concierge WhatsApp: +91 73500 51590.
-                  </div>
-                </div>
-              )}
 
               <a
                 href={`https://wa.me/917350051590?text=Hello%20The%20Shoe%20Kicks,%20I%20have%20an%20inquiry%20about%20${encodeURIComponent(product.name)}`}
@@ -602,26 +574,6 @@ const ProductDetailView: React.FC<ProductDetailViewProps> = ({
         </div>
 
       </div>
-
-      {/* Direct Razorpay Instant Checkout Modal */}
-      <RazorpayModal
-        isOpen={isRazorpayDirectOpen}
-        onClose={() => setIsRazorpayDirectOpen(false)}
-        amountInINR={Math.round(product.price * 83.5)}
-        productName={product.name}
-        orderDescription={`${product.name} (${selectedColor.name}, Size ${selectedSize})`}
-        customerDetails={{
-          name: '',
-          email: 'concierge@theshoekicks.com',
-          phone: '',
-          address: 'Camp, Pune, Maharashtra'
-        }}
-        onSuccess={(res) => {
-          setIsRazorpayDirectOpen(false);
-          setRazorpayDirectSuccess(res);
-          addToCart(product, selectedColor, selectedSize, selectedWidth, 1);
-        }}
-      />
     </div>
   );
 };

@@ -1,9 +1,7 @@
 import React, { useState } from 'react';
 import { useCart } from '../../context/CartContext';
 import { useCurrency } from '../../context/CurrencyContext';
-import { X, Trash2, Plus, Minus, ArrowRight, Check, Sparkles, Tag, ShoppingBag, ShieldCheck, CreditCard } from 'lucide-react';
-import { RazorpayModal } from '../checkout/RazorpayModal';
-import type { RazorpaySuccessResponse } from '../../services/razorpay';
+import { X, Trash2, Plus, Minus, ArrowRight, Check, Sparkles, Tag, ShoppingBag } from 'lucide-react';
 
 export const CartDrawer: React.FC = () => {
   const {
@@ -31,8 +29,6 @@ export const CartDrawer: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [step, setStep] = useState<'cart' | 'checkout'>('cart');
   const [reservationToken, setReservationToken] = useState('');
-  const [isRazorpayOpen, setIsRazorpayOpen] = useState(false);
-  const [razorpayPaymentDetails, setRazorpayPaymentDetails] = useState<RazorpaySuccessResponse | null>(null);
   const [validationError, setValidationError] = useState('');
 
   // Customer Details Form State
@@ -50,26 +46,6 @@ export const CartDrawer: React.FC = () => {
     const res = applyPromo(promoInput);
     setPromoMessage({ text: res.message, success: res.success });
     if (res.success) setPromoInput('');
-  };
-
-  const handleRazorpaySuccess = async (response: RazorpaySuccessResponse) => {
-    setIsRazorpayOpen(false);
-    setRazorpayPaymentDetails(response);
-    setReservationToken(response.razorpay_payment_id);
-    await processCheckout({
-      name: formData.name || response.customer.name || 'Valued Patron',
-      email: formData.phone || response.customer.phone || '+91 73500 51590',
-      address: formData.requests || response.customer.address || 'Paid via Razorpay'
-    });
-  };
-
-  const handleOpenRazorpay = () => {
-    if (!formData.name.trim() || !formData.phone.trim()) {
-      setValidationError('Please enter your Full Name and Mobile Number to proceed with Razorpay checkout.');
-      return;
-    }
-    setValidationError('');
-    setIsRazorpayOpen(true);
   };
 
   const handleCheckoutSubmit = async (e: React.FormEvent) => {
@@ -95,7 +71,6 @@ export const CartDrawer: React.FC = () => {
     resetCheckout();
     setStep('cart');
     setReservationToken('');
-    setRazorpayPaymentDetails(null);
     setValidationError('');
     setFormData({ name: '', phone: '', requests: '' });
   };
@@ -141,28 +116,10 @@ export const CartDrawer: React.FC = () => {
                 <Check className="w-8 h-8" />
               </div>
               <h4 className="text-2xl font-serif text-white">Order Confirmed</h4>
-              
-              {razorpayPaymentDetails ? (
-                <div className="p-3.5 rounded-2xl bg-sky-950/40 border border-sky-500/40 text-left space-y-1.5 w-full max-w-sm">
-                  <div className="flex items-center gap-1.5 text-sky-400 text-xs font-mono font-bold">
-                    <ShieldCheck className="w-4 h-4" />
-                    <span>Paid & Verified via Razorpay</span>
-                  </div>
-                  <div className="text-[11px] font-mono text-zinc-300">
-                    Payment ID: <strong className="text-white">{razorpayPaymentDetails.razorpay_payment_id}</strong>
-                  </div>
-                  <div className="text-[11px] font-mono text-zinc-400">
-                    Amount Paid: <strong className="text-emerald-400">₹{razorpayPaymentDetails.amount.toLocaleString('en-IN')}</strong>
-                  </div>
-                  <div className="text-[10px] font-mono text-zinc-400">
-                    Atelier: Camp, Pune
-                  </div>
-                </div>
-              ) : (
-                <p className="text-xs font-mono text-[#d4af37]">
-                  Atelier Token: {reservationToken || 'SK-BESPOKE-284910'}
-                </p>
-              )}
+
+              <p className="text-xs font-mono text-[#d4af37]">
+                Atelier Token: {reservationToken || 'SK-BESPOKE-284910'}
+              </p>
 
               <p className="text-xs text-zinc-300 max-w-sm font-light leading-relaxed">
                 Thank you for your patronage. Your order is logged at our Camp, Pune boutique atelier. Our master concierge (<a href="tel:+917350051590" className="text-amber-400 font-mono underline">+91 73500 51590</a>) will confirm dispatch and delivery details via WhatsApp.
@@ -479,41 +436,31 @@ export const CartDrawer: React.FC = () => {
                         </div>
                       )}
 
-                      {/* Primary Online Checkout: Razorpay */}
-                      <button
-                        type="button"
-                        onClick={handleOpenRazorpay}
-                        className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#0284c7] via-[#0369a1] to-[#0c2340] hover:from-[#0369a1] hover:to-[#08182b] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-lg shadow-sky-900/40 flex items-center justify-center gap-2 active:scale-[0.98]"
-                      >
-                        <CreditCard className="w-4 h-4 text-sky-200" />
-                        <span>Pay via Razorpay • ₹{Math.round(totalUSD * 83.5).toLocaleString('en-IN')}</span>
-                      </button>
-
-                      {/* Secondary Offline Fitting / Salon Reservation */}
+                      {/* Primary Atelier Reservation */}
                       <button
                         type="button"
                         onClick={handleCheckoutSubmit}
                         disabled={isSubmitting}
-                        className="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 font-medium text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                        className="w-full py-4 rounded-xl bg-gold-gradient text-black font-semibold text-xs uppercase tracking-widest hover:opacity-95 active:scale-[0.98] transition-all shadow-[0_0_20px_rgba(212,175,55,0.25)] flex items-center justify-center gap-2 disabled:opacity-50"
                       >
                         {isSubmitting ? (
                           <span>Securing Atelier Reservation...</span>
                         ) : (
                           <>
                             <Check className="w-4 h-4" />
-                            <span>Reserve for In-Salon Fitting / Trial</span>
+                            <span>Reserve Order • ₹{Math.round(totalUSD * 83.5).toLocaleString('en-IN')}</span>
                           </>
                         )}
                       </button>
                     </div>
                   )}
 
-                  {/* Indian Payment Badges & Trust (Neeman's / Bacca Bucci Style) */}
+                  {/* Boutique Concierge Trust */}
                   <div className="pt-2 text-center space-y-1">
                     <div className="flex items-center justify-center gap-2 text-[10px] font-mono text-zinc-400 flex-wrap">
-                      <span>✓ Razorpay UPI / Cards</span>
-                      <span>•</span>
                       <span>✓ In-Store Fitting</span>
+                      <span>•</span>
+                      <span>✓ WhatsApp Confirmation</span>
                       <span>•</span>
                       <span>✓ Concierge +91 73500 51590</span>
                     </div>
@@ -529,22 +476,6 @@ export const CartDrawer: React.FC = () => {
 
         </div>
       </div>
-
-      {/* Embedded & Official Razorpay Checkout Modal */}
-      <RazorpayModal
-        isOpen={isRazorpayOpen}
-        onClose={() => setIsRazorpayOpen(false)}
-        amountInINR={Math.round(totalUSD * 83.5)}
-        productName={items.length === 1 ? items[0].product.name : `The Shoe Kicks Order (${items.length} items)`}
-        orderDescription={items.map(i => `${i.product.name} (x${i.quantity})`).join(', ')}
-        customerDetails={{
-          name: formData.name,
-          email: 'concierge@theshoekicks.com',
-          phone: formData.phone,
-          address: formData.requests || 'Camp, Pune, Maharashtra'
-        }}
-        onSuccess={handleRazorpaySuccess}
-      />
     </div>
   );
 };

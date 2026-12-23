@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
 import {
   Check, ShieldCheck, ShoppingBag,
-  CreditCard, Star, Eye
+  Star, Eye
 } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 import { useTheme } from '../../context/ThemeContext';
-import { RazorpayModal } from '../checkout/RazorpayModal';
 import { PRODUCTS } from '../../data/products';
 import type { Product } from '../../types';
 
@@ -23,7 +22,6 @@ export const ShoeCleanerShowcase: React.FC<ShoeCleanerShowcaseProps> = ({
 
   const [activeImage, setActiveImage] = useState<string>('/images/cleaner/cleaner-luxury-gradient.webp');
   const [selectedBundle, setSelectedBundle] = useState<'single' | 'kit'>('single');
-  const [isRazorpayOpen, setIsRazorpayOpen] = useState(false);
   const [addedToast, setAddedToast] = useState(false);
 
   const priceSingleINR = 599;
@@ -221,15 +219,6 @@ export const ShoeCleanerShowcase: React.FC<ShoeCleanerShowcaseProps> = ({
             <div className="space-y-2.5">
               <button
                 type="button"
-                onClick={() => setIsRazorpayOpen(true)}
-                className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-[#0284c7] via-[#0369a1] to-[#0c2340] hover:opacity-95 text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-lg flex items-center justify-center gap-2 active:scale-[0.98]"
-              >
-                <CreditCard className="w-4 h-4 text-sky-200" />
-                <span>Buy Now via Razorpay • ₹{activePriceINR.toLocaleString('en-IN')}</span>
-              </button>
-
-              <button
-                type="button"
                 onClick={handleAddToCart}
                 className="w-full py-3.5 rounded-2xl bg-gold-gradient text-black font-semibold text-xs uppercase tracking-widest hover:opacity-95 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
               >
@@ -275,8 +264,8 @@ export const ShoeCleanerShowcase: React.FC<ShoeCleanerShowcaseProps> = ({
 
             <div className="pt-2 border-t border-white/10 flex items-center justify-between text-[10px] text-zinc-400 font-mono">
               <div className="flex items-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-sky-400" />
-                <span>UPI • Cards • NetBanking</span>
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                <span>Water-Free • Safe for All Materials</span>
               </div>
               <span>Camp, Pune</span>
             </div>
@@ -284,25 +273,6 @@ export const ShoeCleanerShowcase: React.FC<ShoeCleanerShowcaseProps> = ({
 
         </div>
       </div>
-
-      {/* Razorpay Modal */}
-      <RazorpayModal
-        isOpen={isRazorpayOpen}
-        onClose={() => setIsRazorpayOpen(false)}
-        amountInINR={activePriceINR}
-        productName={`The Shoe Kicks Foaming Cleaner (${selectedBundle === 'single' ? '150ml Bottle' : 'Full Care Kit'})`}
-        orderDescription="Official The Shoe Kicks self-foaming deep cleaner"
-        customerDetails={{
-          name: '',
-          email: 'concierge@theshoekicks.com',
-          phone: '',
-          address: 'Camp, Pune, Maharashtra'
-        }}
-        onSuccess={() => {
-          setIsRazorpayOpen(false);
-          handleAddToCart();
-        }}
-      />
     </section>
   );
 };

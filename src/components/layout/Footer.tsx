@@ -72,10 +72,8 @@ export const Footer: React.FC = () => {
         <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-zinc-500">
           <div>© The Shoe Kicks Atelier. Camp, Pune.</div>
           <div className="flex items-center gap-2 font-mono text-[10px]">
-            <span className="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-zinc-300">UPI</span>
-            <span className="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-zinc-300">Cards</span>
-            <span className="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-zinc-300">NetBanking</span>
-            <span className="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-sky-400">Razorpay</span>
+            <span className="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-zinc-300">WhatsApp Concierge</span>
+            <span className="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-zinc-300">In-Store Fitting</span>
           </div>
         </div>
 

@@ -3,8 +3,7 @@ import type { Product, ShoeColorway } from '../../types';
 import { useCurrency } from '../../context/CurrencyContext';
 import { useCart } from '../../context/CartContext';
 import { useWishlist } from '../../context/WishlistContext';
-import { X, Heart, Star, ShoppingBag, ShieldCheck, Check, Ruler, Phone, MessageSquare, CreditCard } from 'lucide-react';
-import { RazorpayModal } from '../checkout/RazorpayModal';
+import { X, Heart, Star, ShoppingBag, ShieldCheck, Check, Ruler, Phone, MessageSquare } from 'lucide-react';
 
 interface QuickViewModalProps {
   product: Product | null;
@@ -29,7 +28,6 @@ const QuickViewModalDialog: React.FC<QuickViewModalDialogProps> = ({
   const [selectedWidth, setSelectedWidth] = useState<'Standard (D)' | 'Wide (EE)'>(product.widths[0]);
   const [activeImageKey, setActiveImageKey] = useState<keyof typeof product.images>('hero');
   const [addedToast, setAddedToast] = useState(false);
-  const [isRazorpayOpen, setIsRazorpayOpen] = useState(false);
 
   const isLiked = isInWishlist(product.id);
 
@@ -326,16 +324,6 @@ const QuickViewModalDialog: React.FC<QuickViewModalDialogProps> = ({
 
             {/* CTAs */}
             <div className="pt-4 border-t border-white/10 space-y-2.5">
-              {/* Primary Instant Buy with Razorpay */}
-              <button
-                type="button"
-                onClick={() => setIsRazorpayOpen(true)}
-                className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#0284c7] via-[#0369a1] to-[#0c2340] hover:from-[#0369a1] hover:to-[#08182b] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-lg shadow-sky-900/40 flex items-center justify-center gap-2 active:scale-[0.98]"
-              >
-                <CreditCard className="w-4 h-4 text-sky-200" />
-                <span>Instant Buy with Razorpay • ₹{Math.round(product.price * 83.5).toLocaleString('en-IN')}</span>
-              </button>
-
               <button
                 onClick={handleAdd}
                 className="w-full py-3.5 rounded-xl bg-gold-gradient text-black font-semibold text-xs uppercase tracking-widest hover:opacity-95 active:scale-[0.98] transition-all shadow-[0_0_20px_rgba(212,175,55,0.25)] flex items-center justify-center gap-2"
@@ -362,24 +350,6 @@ const QuickViewModalDialog: React.FC<QuickViewModalDialogProps> = ({
 
         </div>
       </div>
-
-      <RazorpayModal
-        isOpen={isRazorpayOpen}
-        onClose={() => setIsRazorpayOpen(false)}
-        amountInINR={Math.round(product.price * 83.5)}
-        productName={product.name}
-        orderDescription={`${product.name} (${selectedColor.name}, Size ${selectedSize})`}
-        customerDetails={{
-          name: '',
-          email: 'concierge@theshoekicks.com',
-          phone: '',
-          address: 'Camp, Pune, Maharashtra'
-        }}
-        onSuccess={() => {
-          setIsRazorpayOpen(false);
-          handleAdd();
-        }}
-      />
     </div>
   );
 };

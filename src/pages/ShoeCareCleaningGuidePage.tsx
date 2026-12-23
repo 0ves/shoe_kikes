@@ -78,7 +78,7 @@ const FAQS: BlogFaqItem[] = [
   {
     question: 'Where can I buy the Foaming Shoe Cleaner or get care advice in Pune?',
     answer:
-      'Order online with instant Razorpay UPI/card checkout or visit our Camp, Pune atelier daily between 9:00 AM and 10:00 PM (+91 73500 51590).'
+      'Reserve online or via WhatsApp concierge, or visit our Camp, Pune atelier daily between 9:00 AM and 10:00 PM (+91 73500 51590).'
   }
 ];
 
