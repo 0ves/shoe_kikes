@@ -191,6 +191,52 @@ export const PRODUCTS: Product[] = [
     featured: true
   },
   {
+    id: 'sk-zipboot-01',
+    serialNumber: 'NO. 04 / SIDE-ZIP BOOT',
+    name: 'The Sahara Suede Side-Zip Boot',
+    tagline: 'Sculpted Camel Suede with Brushed Brass Zipper',
+    category: 'chelsea-boots',
+    price: 101.78,
+    compareAtPrice: 125.74,
+    rating: 4.97,
+    reviewsCount: 68,
+    description: 'Sleek almond-toe ankle boot crafted from velvety sand-camel Italian reverse suede. Finished with an antique brushed brass lateral zipper, tonal suede heel pull tab, rich tan glove-leather lining, and stitched leather welt sole.',
+    notes: {
+      head: 'Velvet Sand-Camel Reverse Suede',
+      heart: 'Tan Calfskin Glove Lining & Arch Footbed',
+      base: 'Solid Brass Lateral Zipper & Welted Leather Sole'
+    },
+    craftDetails: {
+      upper: 'Full-Nap Camel Sand Italian Suede',
+      lining: 'Tan Vegetable-Tanned Calfskin Lining',
+      sole: 'Blake-Rapid Stitched Leather Sole with Stacked Heel',
+      construction: 'Stitched Leather Welt with Brass Side-Zip',
+      origin: 'Curated for The Shoe Kicks Atelier, Camp, Pune',
+      craftHours: 32
+    },
+    features: [
+      'Smooth solid brass side-zip closure with interior leather storm flap',
+      'Sleek chiseled almond toe profile tailored for chinos, wool trousers, or denim',
+      'Plush tan calfskin lining with padded memory heel bed for all-day wear',
+      'Safe to refresh anytime using The Shoe Kicks 150ml Foaming Shoe Cleaner'
+    ],
+    colors: [
+      { name: 'Sahara Camel Suede', hex: '#b8976f', material: 'Reverse Velvet Suede', finish: 'Brushed Matte' }
+    ],
+    sizes: [7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 12],
+    widths: ['Standard (D)', 'Wide (EE)'],
+    images: {
+      hero: '/images/shoes/suede-zip-boot-studio.webp',
+      profile: '/images/shoes/suede-zip-boot-editorial.webp',
+      top: '/images/shoes/suede-zip-boot-studio.webp',
+      sole: '/images/shoes/suede-zip-boot-keyfob.webp',
+      detail: '/images/shoes/suede-zip-boot-editorial.webp'
+    },
+    badge: 'NEW ATELIER',
+    inStock: true,
+    featured: true
+  },
+  {
     id: 'sk-chelsea-02',
     serialNumber: 'NO. 04 / SUEDE',
     name: 'The Tuscan Suede Chelsea',
