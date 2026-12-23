@@ -20,6 +20,8 @@ const ProductDetailPage = lazy(() => import('./pages/ProductDetailPage').then(m 
 const CraftsmanshipPage = lazy(() => import('./pages/CraftsmanshipPage').then(m => ({ default: m.CraftsmanshipPage })));
 const StoryPage = lazy(() => import('./pages/StoryPage').then(m => ({ default: m.StoryPage })));
 const ContactPage = lazy(() => import('./pages/ContactPage').then(m => ({ default: m.ContactPage })));
+const GoodyearWeltedGuidePage = lazy(() => import('./pages/GoodyearWeltedGuidePage').then(m => ({ default: m.GoodyearWeltedGuidePage })));
+const ShoeCareCleaningGuidePage = lazy(() => import('./pages/ShoeCareCleaningGuidePage').then(m => ({ default: m.ShoeCareCleaningGuidePage })));
 
 const QuickViewModal = lazy(() => import('./components/showcase/QuickViewModal').then(m => ({ default: m.QuickViewModal })));
 const CartDrawer = lazy(() => import('./components/cart/CartDrawer').then(m => ({ default: m.CartDrawer })));
@@ -83,6 +85,8 @@ const ShoeStoreContent: React.FC = () => {
               <Route path="/craftsmanship" element={<CraftsmanshipPage />} />
               <Route path="/story" element={<StoryPage />} />
               <Route path="/contact" element={<ContactPage />} />
+              <Route path="/blog/goodyear-welted-leather-shoes-guide-pune" element={<GoodyearWeltedGuidePage />} />
+              <Route path="/blog/how-to-clean-suede-leather-sneakers-foaming-cleaner" element={<ShoeCareCleaningGuidePage />} />
               {/* Fallback */}
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>

@@ -178,4 +178,30 @@
     </image:image>
   </url>
 
+  <!-- 8. SEO Editorial Guides & Blog Pages -->
+  <url>
+    <loc>https://theshoekicks.com/blog/goodyear-welted-leather-shoes-guide-pune</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://theshoekicks.com/images/shoes/aesthetic-craft-atelier.webp</image:loc>
+      <image:title>Goodyear Welted vs. Cemented Shoes Buying Guide — The Shoe Kicks</image:title>
+      <image:caption>360° Goodyear welted boxcalf shoe lasting and anatomical D/EE fit guide.</image:caption>
+      <image:geo_location>Camp, Pune, India</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://theshoekicks.com/blog/how-to-clean-suede-leather-sneakers-foaming-cleaner</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://theshoekicks.com/images/cleaner/cleaner-lifestyle-kit.webp</image:loc>
+      <image:title>How to Clean Suede, Leather &amp; White Sneakers Without Water</image:title>
+      <image:caption>5-step aerated foaming shoe cleaning guide with The Shoe Kicks 150ml cleaner.</image:caption>
+      <image:geo_location>Camp, Pune, India</image:geo_location>
+    </image:image>
+  </url>
+
 </urlset>

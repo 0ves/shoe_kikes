@@ -59,6 +59,8 @@ export const Footer: React.FC = () => {
             <ul className="space-y-1.5 text-xs font-light">
               <li><Link to="/craftsmanship" className="hover:text-white transition-colors">Craftsmanship</Link></li>
               <li><Link to="/story" className="hover:text-white transition-colors">Our Story</Link></li>
+              <li><Link to="/blog/goodyear-welted-leather-shoes-guide-pune" className="hover:text-white transition-colors">Goodyear Welt Guide</Link></li>
+              <li><Link to="/blog/how-to-clean-suede-leather-sneakers-foaming-cleaner" className="hover:text-white transition-colors">Shoe Care Guide</Link></li>
               <li><Link to="/contact" className="hover:text-white transition-colors">Contact</Link></li>
             </ul>
           </div>

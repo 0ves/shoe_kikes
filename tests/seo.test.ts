@@ -35,6 +35,10 @@ describe('Technical SEO & Discovery Assets Audit', () => {
 
     // Top Flagship Product
     expect(content).toContain('<loc>https://theshoekicks.com/product/sk-cleaner-150</loc>');
+
+    // SEO Blog Guides
+    expect(content).toContain('<loc>https://theshoekicks.com/blog/goodyear-welted-leather-shoes-guide-pune</loc>');
+    expect(content).toContain('<loc>https://theshoekicks.com/blog/how-to-clean-suede-leather-sneakers-foaming-cleaner</loc>');
   });
 
   it('validates site.webmanifest PWA configuration', () => {
