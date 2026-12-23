@@ -283,6 +283,52 @@ export const PRODUCTS: Product[] = [
     featured: true
   },
   {
+    id: 'sk-zipboot-03',
+    serialNumber: 'NO. 04C / SIDE-ZIP BOOT',
+    name: 'The Obsidian Noir Suede Side-Zip Boot',
+    tagline: 'Jet Black Suede with Matte Gunmetal Zipper',
+    category: 'chelsea-boots',
+    price: 101.78,
+    compareAtPrice: 125.74,
+    rating: 4.99,
+    reviewsCount: 79,
+    description: 'Stealth chiseled ankle boot crafted from rich jet-black Italian reverse suede. Finished with a dark gunmetal side zipper, suede pull tab, warm cognac calfskin lining, and natural walnut leather welt sole.',
+    notes: {
+      head: 'Jet Black Italian Reverse Suede',
+      heart: 'Cognac Calfskin Glove Lining & Memory Footbed',
+      base: 'Matte Gunmetal Zipper & Natural Welted Sole'
+    },
+    craftDetails: {
+      upper: 'Full-Nap Obsidian Black Italian Suede',
+      lining: 'Cognac Vegetable-Tanned Calfskin Lining',
+      sole: 'Blake-Rapid Stitched Walnut Leather Sole',
+      construction: 'Stitched Leather Welt with Matte Side-Zip',
+      origin: 'Curated for The Shoe Kicks Atelier, Camp, Pune',
+      craftHours: 32
+    },
+    features: [
+      'Precision matte gunmetal side zipper with internal leather storm flap',
+      'Sharp almond toe silhouette tailored for evening wear or black denim',
+      'Contrast cognac calfskin interior with cushioned arch support footbed',
+      'Cleaned safely with The Shoe Kicks 150ml Foaming Shoe Cleaner'
+    ],
+    colors: [
+      { name: 'Obsidian Black Suede', hex: '#141418', material: 'Reverse Velvet Suede', finish: 'Deep Matte' }
+    ],
+    sizes: [7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 12],
+    widths: ['Standard (D)', 'Wide (EE)'],
+    images: {
+      hero: '/images/shoes/noir-suede-zip-boot-studio.webp',
+      profile: '/images/shoes/noir-suede-zip-boot-editorial.webp',
+      top: '/images/shoes/noir-suede-zip-boot-studio.webp',
+      sole: '/images/shoes/noir-suede-zip-boot-keyfob.webp',
+      detail: '/images/shoes/noir-suede-zip-boot-editorial.webp'
+    },
+    badge: 'NEW ATELIER',
+    inStock: true,
+    featured: true
+  },
+  {
     id: 'sk-chelsea-02',
     serialNumber: 'NO. 04 / SUEDE',
     name: 'The Tuscan Suede Chelsea',

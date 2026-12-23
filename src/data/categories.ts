@@ -5,7 +5,7 @@ export const CATEGORIES: CategoryItem[] = [
     id: 'all',
     name: 'All Masterpieces',
     shortName: 'Full Atelier',
-    count: 15,
+    count: 16,
     iconName: 'Crown',
     description: 'The entire Shoe Kicks reserve collection of bespoke and ready-to-wear luxury footwear.'
   },
@@ -29,7 +29,7 @@ export const CATEGORIES: CategoryItem[] = [
     id: 'chelsea-boots',
     name: 'Chelsea & Dress Boots',
     shortName: 'Bespoke Boots',
-    count: 5,
+    count: 6,
     iconName: 'Shield',
     description: 'Sleek architectural shafts cut from unbroken single-piece hides with bevelled waist soles.'
   },
