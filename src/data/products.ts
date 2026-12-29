@@ -226,8 +226,8 @@ export const PRODUCTS: Product[] = [
     sizes: [7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 12],
     widths: ['Standard (D)', 'Wide (EE)'],
     images: {
-      hero: '/images/shoes/suede-zip-boot-studio.webp',
-      profile: '/images/shoes/suede-zip-boot-editorial.webp',
+      hero: '/images/shoes/suede-zip-boot-pair.webp',
+      profile: '/images/shoes/suede-zip-boot-side.webp',
       top: '/images/shoes/suede-zip-boot-studio.webp',
       sole: '/images/shoes/suede-zip-boot-keyfob.webp',
       detail: '/images/shoes/suede-zip-boot-editorial.webp'
@@ -272,8 +272,8 @@ export const PRODUCTS: Product[] = [
     sizes: [7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 12],
     widths: ['Standard (D)', 'Wide (EE)'],
     images: {
-      hero: '/images/shoes/slate-suede-zip-boot-studio.webp',
-      profile: '/images/shoes/slate-suede-zip-boot-editorial.webp',
+      hero: '/images/shoes/slate-suede-zip-boot-pair.webp',
+      profile: '/images/shoes/slate-suede-zip-boot-side.webp',
       top: '/images/shoes/slate-suede-zip-boot-studio.webp',
       sole: '/images/shoes/slate-suede-zip-boot-keyfob.webp',
       detail: '/images/shoes/slate-suede-zip-boot-editorial.webp'
@@ -318,8 +318,8 @@ export const PRODUCTS: Product[] = [
     sizes: [7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 12],
     widths: ['Standard (D)', 'Wide (EE)'],
     images: {
-      hero: '/images/shoes/noir-suede-zip-boot-studio.webp',
-      profile: '/images/shoes/noir-suede-zip-boot-editorial.webp',
+      hero: '/images/shoes/noir-suede-zip-boot-pair.webp',
+      profile: '/images/shoes/noir-suede-zip-boot-side.webp',
       top: '/images/shoes/noir-suede-zip-boot-studio.webp',
       sole: '/images/shoes/noir-suede-zip-boot-keyfob.webp',
       detail: '/images/shoes/noir-suede-zip-boot-editorial.webp'
