@@ -96,7 +96,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const applyPromo = (code: string) => {
     const clean = code.trim().toUpperCase();
-    if (clean === 'ATELIER10' || clean === 'VIP10') {
+    if (clean === 'ATELIER10' || clean === 'VIP10' || clean === 'ROYAL10') {
       setAppliedPromo(clean);
       setDiscountPercent(10);
       return { success: true, message: 'VIP Atelier 10% privilege applied.' };

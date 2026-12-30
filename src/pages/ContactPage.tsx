@@ -283,7 +283,7 @@ export const ContactPage: React.FC = () => {
           <div className="lg:col-span-5 space-y-6">
             <div className="rounded-3xl overflow-hidden border border-white/10 bg-black aspect-[4/3] shadow-xl relative group">
               <img
-                src="/images/editorial/luxury-storefront.webp"
+                src="/images/shoes/aesthetic-craft-atelier.webp"
                 alt="The Shoe Kicks Camp, Pune"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />

@@ -24,10 +24,7 @@ export const CampPuneAtelier: React.FC = () => {
             ? 'bg-[#0d0d14] border-white/10'
             : 'bg-white border-zinc-200'
         }`}>
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-center divide-y lg:divide-y-0 lg:divide-x divide-white/10 dark:divide-white/10">
-
-            {/* Left 7 Columns: Core Store Details */}
-            <div className="lg:col-span-7 p-6 sm:p-10 space-y-6">
+          <div className="p-6 sm:p-10 space-y-6">
               <div>
                 <span className={`text-[10px] font-mono tracking-[0.25em] uppercase block mb-1 font-bold ${
                   isDark ? 'text-amber-400' : 'text-red-600'
@@ -123,27 +120,6 @@ export const CampPuneAtelier: React.FC = () => {
                   <span>WhatsApp</span>
                 </a>
               </div>
-            </div>
-
-            {/* Right 5 Columns: Storefront Image */}
-            <div className="lg:col-span-5 p-6 sm:p-8">
-              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-black/60 border border-white/10 group shadow-lg">
-                <img
-                  src="/images/editorial/luxury-storefront.webp"
-                  alt="The Shoe Kicks Storefront in Camp, Pune"
-                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                <div className="absolute bottom-3 inset-x-3 flex items-center justify-between px-3 py-2 rounded-xl backdrop-blur-md bg-black/75 border border-white/15">
-                  <span className="text-xs font-medium text-white">Camp, Pune</span>
-                  <span className="text-[10px] font-mono text-emerald-400 font-bold">
-                    9 AM – 10 PM
-                  </span>
-                </div>
-              </div>
-            </div>
-
           </div>
         </div>
 

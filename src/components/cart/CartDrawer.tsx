@@ -2,10 +2,14 @@ import React, { useState } from 'react';
 import { useCart } from '../../context/CartContext';
 import { useCurrency } from '../../context/CurrencyContext';
 import { X, Trash2, Plus, Minus, ArrowRight, Check, Sparkles, Tag, ShoppingBag } from 'lucide-react';
+import { PRODUCTS } from '../../data/products';
+
+const UPSELL_IDS = ['sk-cleaner-150', 'sk-insole-01', 'sk-socks-antisocial-white'];
 
 export const CartDrawer: React.FC = () => {
   const {
     items,
+    addToCart,
     removeFromCart,
     updateQuantity,
     subtotalUSD,
@@ -232,6 +236,60 @@ export const CartDrawer: React.FC = () => {
                           </div>
                         </div>
                       ))}
+
+                      {/* Complete Your Pair — Care, Insole & Socks Impulse Add-Ons */}
+                      {(() => {
+                        const cartProductIds = new Set(items.map(i => i.product.id));
+                        const upsells = UPSELL_IDS
+                          .map(id => PRODUCTS.find(p => p.id === id))
+                          .filter((p): p is NonNullable<typeof p> => Boolean(p && !cartProductIds.has(p.id)));
+                        if (upsells.length === 0) return null;
+                        return (
+                          <div className="pt-3 mt-2 border-t border-white/10 space-y-2.5">
+                            <div className="flex items-center justify-between">
+                              <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-semibold">
+                                Complete Your Pair
+                              </span>
+                              <span className="text-[10px] text-zinc-500">One-Click Add</span>
+                            </div>
+                            <div className="space-y-2">
+                              {upsells.map((up) => (
+                                <div
+                                  key={up.id}
+                                  className="p-2.5 rounded-xl bg-[#131319] border border-white/10 flex items-center gap-3"
+                                >
+                                  <div className="w-12 h-12 rounded-lg overflow-hidden bg-[#f4f4f6] flex-shrink-0 flex items-center justify-center p-1">
+                                    <img
+                                      src={up.images.hero}
+                                      alt={up.name}
+                                      className="w-full h-full object-contain"
+                                      loading="lazy"
+                                    />
+                                  </div>
+                                  <div className="min-w-0 flex-grow">
+                                    <div className="text-xs font-serif font-medium text-white truncate">
+                                      {up.name}
+                                    </div>
+                                    <div className="text-[11px] font-semibold text-[#d4af37]">
+                                      {formatPrice(up.price)}
+                                    </div>
+                                  </div>
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      addToCart(up, up.colors[0], up.sizes[0] || 9, up.widths[0] || 'Standard (D)', 1)
+                                    }
+                                    className="px-3 py-1.5 rounded-lg bg-gold-gradient text-black text-[11px] font-semibold uppercase tracking-wider hover:opacity-95 flex-shrink-0 inline-flex items-center gap-1"
+                                  >
+                                    <Plus className="w-3 h-3" />
+                                    <span>Add</span>
+                                  </button>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        );
+                      })()}
                     </div>
                   ) : (
                     <div className="py-20 text-center space-y-3">

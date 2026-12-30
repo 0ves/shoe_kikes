@@ -4,8 +4,11 @@ import type { Product, ShoeCategory } from '../types';
 import { useSeo } from '../hooks/useSeo';
 import { SpatialHero } from '../components/hero/SpatialHero';
 
-const ShoeCleanerShowcase = lazy(() =>
-  import('../components/showcase/ShoeCleanerShowcase').then(m => ({ default: m.ShoeCleanerShowcase }))
+const CategoryTilesGrid = lazy(() =>
+  import('../components/showcase/CategoryTilesGrid').then(m => ({ default: m.CategoryTilesGrid }))
+);
+const SuedeBootsSpotlight = lazy(() =>
+  import('../components/showcase/SuedeBootsSpotlight').then(m => ({ default: m.SuedeBootsSpotlight }))
 );
 const PerfumeLuxuryGrid = lazy(() =>
   import('../components/showcase/PerfumeLuxuryGrid').then(m => ({ default: m.PerfumeLuxuryGrid }))
@@ -50,10 +53,16 @@ export const HomePage: React.FC<HomePageProps> = ({
 
       {/* Below-the-fold sections lazy-loaded for minimal initial JS & faster first paint */}
       <Suspense fallback={<div className="min-h-screen" />}>
-        {/* 2. Flagship Product: Foaming Shoe Cleaner (150ml) */}
-        <ShoeCleanerShowcase onOpenQuickView={onOpenQuickView} />
+        {/* 2. Shop by Category Grid */}
+        <CategoryTilesGrid />
 
-        {/* 3. Footwear Collection Grid */}
+        {/* 3. Suede Side-Zip Boots Bestsellers Spotlight */}
+        <SuedeBootsSpotlight
+          products={products}
+          onOpenQuickView={onOpenQuickView}
+        />
+
+        {/* 4. Footwear Collection Grid */}
         <PerfumeLuxuryGrid
           products={products}
           selectedCategory={selectedCategory}

@@ -19,12 +19,25 @@ export const SpatialHero: React.FC<SpatialHeroProps> = ({
   const { formatPrice } = useCurrency();
 
   const videoRef = useRef<HTMLVideoElement>(null);
-  const stripRef = useRef<HTMLDivElement>(null);
 
   const [isVideoPlaying, setIsVideoPlaying] = useState(true);
   const [isVideoMuted, setIsVideoMuted] = useState(true);
   const [videoProgress, setVideoProgress] = useState(0);
   const [videoTime, setVideoTime] = useState({ current: '0:00', total: '0:00' });
+  const [slideIndex, setSlideIndex] = useState(0);
+  const [isCarouselPaused, setIsCarouselPaused] = useState(false);
+  const [itemsPerSlide, setItemsPerSlide] = useState<number>(() => {
+    if (typeof window === 'undefined') return 3;
+    return window.matchMedia('(min-width: 768px)').matches ? 3 : 2;
+  });
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)');
+    const updatePerSlide = () => setItemsPerSlide(mq.matches ? 3 : 2);
+    updatePerSlide();
+    mq.addEventListener('change', updatePerSlide);
+    return () => mq.removeEventListener('change', updatePerSlide);
+  }, []);
 
   // Scroll-driven background parallax typography (rAF throttled)
   const [scrollY, setScrollY] = useState(0);
@@ -45,13 +58,38 @@ export const SpatialHero: React.FC<SpatialHeroProps> = ({
     };
   }, []);
 
-  // Curated Trending Strip: Foaming Shoe Cleaner first + Crew Socks + top sneakers/shoes
+  // Curated Trending Strip: Care Essentials + Crew Socks + Side-Zip Boots + Bestsellers
   const trendingProducts = useMemo(() => {
-    const cleaner = featuredProducts.filter(p => p.category === 'shoe-care');
+    const care = featuredProducts.filter(p => p.category === 'shoe-care');
     const socks = featuredProducts.filter(p => p.category === 'socks');
     const rest = featuredProducts.filter(p => p.category !== 'shoe-care' && p.category !== 'socks');
-    return [...cleaner, ...socks, ...rest].slice(0, 8);
+    return [...care, ...socks, ...rest];
   }, [featuredProducts]);
+
+  // Group into balanced 2-card (mobile) or 3-card (desktop) slides
+  const slides = useMemo(() => {
+    if (trendingProducts.length === 0) return [];
+    const pages: Product[][] = [];
+    const totalPages = Math.ceil(trendingProducts.length / itemsPerSlide);
+    for (let p = 0; p < totalPages; p++) {
+      const pageItems: Product[] = [];
+      for (let i = 0; i < itemsPerSlide; i++) {
+        pageItems.push(trendingProducts[(p * itemsPerSlide + i) % trendingProducts.length]);
+      }
+      pages.push(pageItems);
+    }
+    return pages;
+  }, [trendingProducts, itemsPerSlide]);
+
+  const activeSlide = slides.length > 0 ? slideIndex % slides.length : 0;
+
+  useEffect(() => {
+    if (slides.length <= 1 || isCarouselPaused) return;
+    const timer = window.setInterval(() => {
+      setSlideIndex((prev) => (prev + 1) % slides.length);
+    }, 6000);
+    return () => window.clearInterval(timer);
+  }, [slides.length, isCarouselPaused]);
 
   const handleTimeUpdate = () => {
     if (!videoRef.current) return;
@@ -104,10 +142,11 @@ export const SpatialHero: React.FC<SpatialHeroProps> = ({
     }
   };
 
-  const scrollStrip = (dir: 'left' | 'right') => {
-    if (!stripRef.current) return;
-    const delta = dir === 'left' ? -280 : 280;
-    stripRef.current.scrollBy({ left: delta, behavior: 'smooth' });
+  const goSlide = (dir: 'left' | 'right') => {
+    if (slides.length <= 1) return;
+    setSlideIndex((prev) =>
+      dir === 'left' ? (prev - 1 + slides.length) % slides.length : (prev + 1) % slides.length
+    );
   };
 
   return (
@@ -218,32 +257,50 @@ export const SpatialHero: React.FC<SpatialHeroProps> = ({
         </div>
       </div>
 
-      {/* Bottom Horizontal Scrollable Trending Strip (Foaming Cleaner + Socks) */}
-      <div className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+      {/* Bottom Auto-Sliding Trending Carousel (2 on Mobile, 3 on Desktop, 6s Loop) */}
+      <div
+        className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6"
+        onMouseEnter={() => setIsCarouselPaused(true)}
+        onMouseLeave={() => setIsCarouselPaused(false)}
+      >
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
             <Flame className="w-4 h-4 text-amber-400" />
-            <h2 className="text-xs sm:text-sm font-mono uppercase tracking-[0.22em] text-zinc-200 font-bold">
+            <h2 className="text-xs sm:text-sm uppercase tracking-[0.2em] text-zinc-200 font-bold">
               Trending Now
             </h2>
-            <span className="text-[10px] font-mono text-zinc-500 hidden sm:inline">
-              • Foaming Cleaner &amp; Crew Socks
+            <span className="text-[11px] text-zinc-400 hidden sm:inline">
+              • Care, Socks &amp; Suede Boots
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2">
+            <div className="hidden sm:flex items-center gap-1 mr-1">
+              {slides.map((_, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setSlideIndex(idx)}
+                  aria-label={`Show trending slide ${idx + 1}`}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                    activeSlide === idx ? 'w-5 bg-[#d4af37]' : 'w-1.5 bg-white/20 hover:bg-white/40'
+                  }`}
+                />
+              ))}
+            </div>
+
             <button
               type="button"
-              onClick={() => scrollStrip('left')}
-              aria-label="Scroll trending items left"
+              onClick={() => goSlide('left')}
+              aria-label="Previous trending products"
               className="p-1.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-zinc-300 transition-colors"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
             </button>
             <button
               type="button"
-              onClick={() => scrollStrip('right')}
-              aria-label="Scroll trending items right"
+              onClick={() => goSlide('right')}
+              aria-label="Next trending products"
               className="p-1.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-zinc-300 transition-colors"
             >
               <ChevronRight className="w-3.5 h-3.5" />
@@ -251,53 +308,70 @@ export const SpatialHero: React.FC<SpatialHeroProps> = ({
           </div>
         </div>
 
-        <div
-          ref={stripRef}
-          className="flex gap-3 sm:gap-4 overflow-x-auto snap-x snap-mandatory pb-2 scrollbar-thin"
-          style={{ scrollbarWidth: 'thin', scrollbarColor: '#3f3f46 transparent' }}
-        >
-          {trendingProducts.map((item) => {
-            const isSocks = item.category === 'socks';
-            return (
+        <div className="overflow-hidden">
+          <div
+            className="flex transition-transform duration-700 ease-out"
+            style={{ transform: `translateX(-${activeSlide * 100}%)` }}
+          >
+            {slides.map((pageItems, pIdx) => (
               <div
-                key={item.id}
-                onClick={() => onOpenQuickView?.(item)}
-                className="flex-shrink-0 w-[170px] sm:w-[210px] snap-start rounded-2xl border border-white/10 bg-[#0e0e14]/95 hover:border-[#d4af37]/50 p-2.5 cursor-pointer group transition-all duration-300 flex flex-col justify-between"
+                key={pIdx}
+                className="w-full flex-shrink-0 grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4"
               >
-                <div className={`relative aspect-square rounded-xl overflow-hidden mb-2.5 flex items-center justify-center ${
-                  isSocks ? 'bg-[#f4f4f6]' : 'bg-[#09090d]'
-                }`}>
-                  <img
-                    src={item.images.hero}
-                    alt={item.name}
-                    loading="eager"
-                    decoding="async"
-                    className={`w-full h-full transition-transform duration-500 group-hover:scale-105 ${
-                      isSocks ? 'object-contain p-1.5' : 'object-cover'
-                    }`}
-                  />
-                  <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[9px] font-mono font-bold uppercase tracking-wider bg-black/75 text-amber-300 border border-white/10">
-                    {item.category === 'shoe-care' ? 'Bestseller' : item.category === 'socks' ? 'Socks' : 'Trending'}
-                  </span>
-                </div>
+                {pageItems.map((item, iIdx) => {
+                  const isLightSurface =
+                    item.category === 'socks' ||
+                    item.id === 'sk-insole-01' ||
+                    item.id.startsWith('sk-zipboot-');
+                  return (
+                    <div
+                      key={`${pIdx}-${item.id}-${iIdx}`}
+                      onClick={() => onOpenQuickView?.(item)}
+                      className="rounded-2xl border border-white/10 bg-[#0e0e14]/95 hover:border-[#d4af37]/50 p-2.5 sm:p-3 cursor-pointer group transition-all duration-300 flex flex-col justify-between"
+                    >
+                      <div
+                        className={`relative aspect-[4/3] rounded-xl overflow-hidden mb-2.5 flex items-center justify-center ${
+                          isLightSurface ? 'bg-[#f4f4f6]' : 'bg-[#09090d]'
+                        }`}
+                      >
+                        <img
+                          src={item.images.hero}
+                          alt={item.name}
+                          loading="eager"
+                          decoding="async"
+                          className={`w-full h-full transition-transform duration-500 group-hover:scale-105 ${
+                            isLightSurface ? 'object-contain p-1.5' : 'object-cover'
+                          }`}
+                        />
+                        <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[9px] font-semibold uppercase tracking-wider bg-black/75 text-amber-300 border border-white/10">
+                          {item.category === 'shoe-care'
+                            ? 'Care'
+                            : item.category === 'socks'
+                            ? 'Socks'
+                            : 'Trending'}
+                        </span>
+                      </div>
 
-                <div className="space-y-1">
-                  <h3 className="text-xs font-serif font-medium text-zinc-100 group-hover:text-amber-300 transition-colors truncate">
-                    {item.name}
-                  </h3>
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-mono font-bold text-[#d4af37]">
-                      {formatPrice(item.price)}
-                    </span>
-                    <span className="inline-flex items-center gap-0.5 text-[10px] font-mono text-zinc-400 group-hover:text-white transition-colors">
-                      <span>View</span>
-                      <ArrowUpRight className="w-3 h-3" />
-                    </span>
-                  </div>
-                </div>
+                      <div className="space-y-1">
+                        <h3 className="text-xs sm:text-sm font-serif font-medium text-zinc-100 group-hover:text-amber-300 transition-colors truncate">
+                          {item.name}
+                        </h3>
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs sm:text-sm font-semibold text-[#d4af37]">
+                            {formatPrice(item.price)}
+                          </span>
+                          <span className="inline-flex items-center gap-0.5 text-[10px] text-zinc-400 group-hover:text-white transition-colors">
+                            <span>View</span>
+                            <ArrowUpRight className="w-3 h-3" />
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </div>
     </section>
