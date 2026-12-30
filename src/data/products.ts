@@ -591,7 +591,7 @@ export const PRODUCTS: Product[] = [
       hero: '/images/cleaner/doctor-insole-hero.webp',
       profile: '/images/cleaner/doctor-insole-dual.webp',
       top: '/images/cleaner/doctor-insole-hero.webp',
-      sole: '/images/cleaner/doctor-insole-dual.webp',
+      sole: '/images/cleaner/doctor-insole-back.webp',
       detail: '/images/cleaner/doctor-insole-dual.webp'
     },
     badge: 'BESTSELLER',
