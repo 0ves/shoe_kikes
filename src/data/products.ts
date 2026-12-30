@@ -588,11 +588,11 @@ export const PRODUCTS: Product[] = [
     sizes: [6, 7, 8, 9, 10, 11, 12],
     widths: ['Standard (D)', 'Wide (EE)'],
     images: {
-      hero: '/images/cleaner/doctor-insole-hero.webp',
-      profile: '/images/cleaner/doctor-insole-dual.webp',
-      top: '/images/cleaner/doctor-insole-hero.webp',
-      sole: '/images/cleaner/doctor-insole-back.webp',
-      detail: '/images/cleaner/doctor-insole-dual.webp'
+      hero: '/images/cleaner/doctor-insole-wordmark-hero.webp',
+      profile: '/images/cleaner/doctor-insole-wordmark-dual.webp',
+      top: '/images/cleaner/doctor-insole-wordmark-hero.webp',
+      sole: '/images/cleaner/doctor-insole-wordmark-back.webp',
+      detail: '/images/cleaner/doctor-insole-wordmark-dual.webp'
     },
     badge: 'BESTSELLER',
     inStock: true,

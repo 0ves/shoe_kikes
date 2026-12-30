@@ -35,7 +35,7 @@ const CATEGORY_TILES = [
   {
     title: 'Care & Doctor Insoles',
     subtitle: '₹400 – ₹599',
-    image: '/images/cleaner/doctor-insole-hero.webp',
+    image: '/images/cleaner/doctor-insole-wordmark-hero.webp',
     to: '/collection?cat=shoe-care',
     lightTile: true
   },
